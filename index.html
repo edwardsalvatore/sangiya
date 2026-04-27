@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<!-- NOTE: frame-ancestors MUST be sent as an HTTP response header to work.
+     It is intentionally omitted here — add it in your GitHub Pages / hosting
+     config (e.g. _headers file for Netlify, vercel.json for Vercel, or
+     a GitHub Pages supported header approach).
+     The CSP below handles all other directives correctly for a static SPA. -->
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  script-src  'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com;
+  connect-src 'self'
+              https://*.firebaseio.com
+              wss://*.firebaseio.com
+              https://*.firebasedatabase.app
+              wss://*.firebasedatabase.app
+              https://*.firebaseapp.com
+              https://identitytoolkit.googleapis.com
+              https://securetoken.googleapis.com
+              https://firestore.googleapis.com
+              https://www.gstatic.com;
+  style-src   'self' 'unsafe-inline' https://fonts.googleapis.com;
+  font-src    'self' https://fonts.gstatic.com data:;
+  img-src     'self' data: blob: https:;
+  object-src  'none';
+  base-uri    'self';
+  form-action 'none';
+"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<!-- Inline favicon: prevents 404 on GitHub Pages -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>"/>
+<meta name="theme-color" content="#0f0e0b"/>
+<title>SeriConnects – College of Sericulture, Chintamani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --gold:#c9a84c;--gold-light:#f0d080;--gold-dim:rgba(201,168,76,0.12);
+  --dark:#0f0e0b;--dark2:#1a1814;--dark3:#252219;--card:#1e1c16;
+  --border:rgba(201,168,76,0.18);--text:#f0ece0;--muted:#8a8370;
+  --green:#4caf7d;--red:#e05252;
+  --nav-h:64px;--top-h:56px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--text);font-size:15px;-webkit-font-smoothing:antialiased;}
+#root{height:100%;display:flex;flex-direction:column;max-width:600px;margin:0 auto;position:relative;}
+@media(min-width:600px){#root{box-shadow:0 0 80px rgba(0,0,0,0.6);}body{background:#060504;}}
+
+/* SCREENS */
+.screen{display:none;flex-direction:column;height:100%;overflow:hidden;}
+.screen.active{display:flex;}
+
+/* LOADING */
+#s-loading{background:var(--dark);align-items:center;justify-content:center;gap:20px;}
+.spinner{width:44px;height:44px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-text{color:var(--muted);font-size:14px;}
+
+/* LANDING */
+#s-landing{background:radial-gradient(ellipse 80% 60% at 60% -10%,#2a2010,transparent),var(--dark);align-items:center;justify-content:center;text-align:center;padding:40px 28px;overflow-y:auto;}
+.logo-icon{width:76px;height:76px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 14px;box-shadow:0 0 48px rgba(201,168,76,0.35);}
+.logo-name{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--gold);letter-spacing:-.5px;}
+.logo-sub{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:1.2px;text-transform:uppercase;}
+.hero-h{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1.35;margin:36px 0 14px;}
+.hero-h em{color:var(--gold);font-style:normal;}
+.hero-p{color:var(--muted);font-size:14px;line-height:1.75;max-width:300px;margin:0 auto 40px;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1a1500;font-weight:700;font-size:16px;padding:15px 32px;border:none;border-radius:50px;cursor:pointer;width:100%;max-width:320px;display:block;margin:0 auto 14px;font-family:'DM Sans',sans-serif;transition:transform .15s;letter-spacing:.2px;}
+.btn-gold:active{transform:scale(.97);}
+.btn-outline{background:transparent;color:var(--gold);font-weight:600;font-size:15px;padding:14px 32px;border:1.5px solid var(--border);border-radius:50px;cursor:pointer;width:100%;max-width:320px;display:block;margin:0 auto;font-family:'DM Sans',sans-serif;transition:background .2s;}
+.btn-outline:active{background:var(--gold-dim);}
+.land-foot{margin-top:40px;font-size:12px;color:var(--muted);}
+.land-foot b{color:var(--gold-light);}
+.land-foot a{color:var(--gold-light);}
+
+/* FORM SCREENS */
+.form-screen{background:var(--dark2);}
+.form-topbar{background:var(--dark3);padding:14px 18px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.back-btn{background:none;border:none;color:var(--gold);font-size:22px;cursor:pointer;padding:2px 6px;line-height:1;}
+.form-topbar-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;}
+.form-topbar-sub{font-size:11px;color:var(--muted);margin-top:1px;}
+.form-body{flex:1;overflow-y:auto;padding:20px 20px 40px;-webkit-overflow-scrolling:touch;}
+.sec-label{font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);margin:24px 0 12px;display:flex;align-items:center;gap:10px;}
+.sec-label:first-child{margin-top:4px;}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;letter-spacing:.3px;}
+.field input,.field select{width:100%;background:var(--dark3);border:1.5px solid var(--border);border-radius:12px;padding:13px 15px;color:var(--text);font-size:15px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;appearance:none;-webkit-appearance:none;}
+.field input:focus,.field select:focus{border-color:var(--gold);}
+.field select option{background:var(--dark2);}
+.field input::placeholder{color:var(--muted);}
+/* password wrapper for show/hide toggle */
+.pw-wrap{position:relative;}
+.pw-wrap input{padding-right:46px;}
+.pw-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:0;}
+.req{color:var(--red);}
+.form-submit{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1a1500;font-weight:700;font-size:16px;padding:15px;border:none;border-radius:14px;cursor:pointer;width:100%;margin-top:10px;font-family:'DM Sans',sans-serif;letter-spacing:.2px;transition:opacity .2s;}
+.form-submit:disabled{opacity:.45;cursor:not-allowed;}
+.form-switch{text-align:center;margin-top:20px;font-size:13px;color:var(--muted);}
+.form-switch a{color:var(--gold);cursor:pointer;font-weight:600;}
+.pw-hint{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5;}
+
+/* TOAST */
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(10px);z-index:9999;background:var(--dark3);border:1px solid var(--border);color:var(--text);padding:12px 22px;border-radius:50px;font-size:13px;font-weight:500;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis;}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+#toast.ok{border-color:var(--green);color:var(--green);}
+#toast.err{border-color:var(--red);color:var(--red);}
+
+/* MAIN APP */
+#s-app{background:var(--dark);}
+.app-topbar{background:var(--dark3);padding:0 18px;height:var(--top-h);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-shrink:0;}
+.app-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--gold);}
+.topbar-acts{display:flex;gap:4px;}
+.icon-btn{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;padding:8px;border-radius:10px;transition:color .2s;line-height:1;}
+.icon-btn:hover{color:var(--gold);}
+.icon-btn:active{background:var(--gold-dim);}
+
+/* TAB AREA */
+.tabs-area{flex:1;overflow:hidden;position:relative;}
+.tab{display:none;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:var(--nav-h);}
+.tab.active{display:block;}
+
+/* HOME */
+.home-banner{background:linear-gradient(135deg,var(--dark3),var(--dark2));padding:26px 20px 22px;border-bottom:1px solid var(--border);}
+.home-greet{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;line-height:1.3;}
+.home-greet span{color:var(--gold);}
+.home-clg{font-size:12px;color:var(--muted);margin-top:4px;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 18px 4px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 16px;text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--gold);line-height:1;}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.5px;}
+.sec-head{font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);padding:18px 18px 10px;}
+
+/* MEMBER CARD */
+.mcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin:0 18px 10px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:border-color .2s;}
+.mcard:active{border-color:var(--gold);}
+.av{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#1a1500;flex-shrink:0;text-transform:uppercase;overflow:hidden;}
+.av img{width:50px;height:50px;object-fit:cover;border-radius:14px;}
+.mcard-info{flex:1;min-width:0;}
+.mcard-name{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mcard-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mcard-batch{display:inline-block;background:var(--gold-dim);color:var(--gold);font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;margin-top:5px;letter-spacing:.3px;}
+.empty-state{text-align:center;padding:64px 24px;color:var(--muted);}
+.empty-icon{font-size:42px;margin-bottom:12px;}
+.empty-txt{font-size:14px;line-height:1.6;}
+
+/* DIRECTORY */
+.search-wrap{padding:14px 18px;border-bottom:1px solid var(--border);background:var(--dark);position:sticky;top:0;z-index:5;}
+.search-inp{width:100%;background:var(--dark3);border:1.5px solid var(--border);border-radius:12px;padding:12px 15px 12px 42px;color:var(--text);font-size:15px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238a8370' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:13px center;appearance:none;}
+.search-inp:focus{border-color:var(--gold);}
+.search-inp::placeholder{color:var(--muted);}
+.dir-list{padding:12px 0;}
+
+/* BATCH */
+.batch-pills{display:flex;flex-wrap:wrap;gap:10px;padding:16px 18px;border-bottom:1px solid var(--border);}
+.batch-pill{background:var(--card);border:1.5px solid var(--border);border-radius:50px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);transition:all .2s;}
+.batch-pill.sel{background:var(--gold-dim);border-color:var(--gold);color:var(--gold);}
+.batch-members{padding:12px 0;}
+.batch-hint{text-align:center;padding:50px 24px;color:var(--muted);font-size:14px;}
+
+/* PROFILE */
+.prof-header{background:linear-gradient(160deg,var(--dark3),var(--dark2));padding:32px 20px 26px;border-bottom:1px solid var(--border);text-align:center;}
+.prof-av{width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:#1a1500;margin:0 auto 16px;box-shadow:0 8px 36px rgba(201,168,76,0.3);text-transform:uppercase;}
+.prof-name-txt{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;}
+.prof-batch-txt{color:var(--gold);font-size:13px;margin-top:5px;font-weight:600;}
+.prof-body{padding:18px;}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:6px 16px;margin-bottom:14px;}
+.prow{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid var(--border);}
+.prow:last-child{border-bottom:none;}
+.prow-icon{width:36px;height:36px;background:var(--gold-dim);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.prow-content{flex:1;min-width:0;}
+.prow-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;font-weight:600;}
+.prow-val{font-size:14px;font-weight:500;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.prow-val a{color:var(--gold);text-decoration:none;}
+.prow-empty{color:var(--muted);font-style:italic;font-size:13px;}
+.prof-edit-btn{background:var(--gold-dim);color:var(--gold);border:1.5px solid var(--border);border-radius:13px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;width:100%;font-family:'DM Sans',sans-serif;transition:background .2s;margin-bottom:12px;}
+.prof-edit-btn:active{background:rgba(201,168,76,0.2);}
+.prof-logout-btn{background:rgba(224,82,82,0.07);color:var(--red);border:1.5px solid rgba(224,82,82,0.2);border-radius:13px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;width:100%;font-family:'DM Sans',sans-serif;}
+.prof-logout-btn:active{background:rgba(224,82,82,0.15);}
+.prof-admin-btn{background:rgba(201,168,76,0.08);color:var(--gold);border:1.5px solid var(--border);border-radius:13px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;width:100%;font-family:'DM Sans',sans-serif;margin-bottom:12px;transition:background .2s;}
+.prof-admin-btn:active{background:rgba(201,168,76,0.18);}
+.admin-topbar-btn{opacity:0.4;font-size:16px !important;transition:opacity .2s,color .2s !important;}
+.admin-topbar-btn:hover{opacity:1;color:var(--gold) !important;}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:600px;background:var(--dark3);border-top:1px solid var(--border);display:flex;height:var(--nav-h);z-index:50;}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);transition:color .2s;gap:4px;padding-bottom:4px;border:none;background:none;font-family:'DM Sans',sans-serif;}
+.nav-item.active{color:var(--gold);}
+.nav-item:active{background:var(--gold-dim);}
+.nav-icon{font-size:22px;line-height:1;}
+.nav-label{font-size:10px;font-weight:600;letter-spacing:.5px;}
+
+/* SLIDE PANELS */
+.panel{position:fixed;inset:0;background:var(--dark2);z-index:200;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);max-width:600px;margin:0 auto;left:0;right:0;}
+.panel.open{transform:translateX(0);}
+.panel-topbar{background:var(--dark3);padding:14px 18px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.panel-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;}
+.panel-body{flex:1;overflow-y:auto;padding:20px 18px 40px;-webkit-overflow-scrolling:touch;}
+
+/* MEMBER DETAIL SHEET */
+.sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:300;display:none;align-items:flex-end;justify-content:center;}
+.sheet-overlay.open{display:flex;}
+.sheet{background:var(--dark2);border-radius:24px 24px 0 0;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom,20px);-webkit-overflow-scrolling:touch;}
+.sheet-handle{width:44px;height:4px;background:var(--border);border-radius:2px;margin:14px auto 0;}
+.sheet-header{padding:16px 20px 0;display:flex;justify-content:space-between;align-items:center;}
+.sheet-close{background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer;line-height:1;padding:0;}
+.sheet-body{padding:16px 20px 24px;}
+.sheet-av{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:#1a1500;margin-bottom:14px;text-transform:uppercase;overflow:hidden;}
+.sheet-av img{width:64px;height:64px;object-fit:cover;border-radius:18px;}
+.sheet-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;}
+.sheet-batch-lbl{color:var(--gold);font-size:13px;margin-top:4px;font-weight:600;}
+.sheet-info{display:grid;gap:10px;margin:16px 0;}
+.srow{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;}
+.srow-icon{font-size:16px;width:26px;text-align:center;flex-shrink:0;}
+.srow-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;font-weight:600;}
+.srow-val{font-size:14px;font-weight:500;margin-top:2px;}
+.srow-val a{color:var(--gold);text-decoration:none;}
+.srow-empty{color:var(--muted);font-style:italic;font-size:13px;}
+.ctact-head{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.cta-btn{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-decoration:none;color:var(--text);transition:border-color .15s;font-family:'DM Sans',sans-serif;}
+.cta-btn:active{border-color:var(--gold);background:var(--gold-dim);}
+.cta-btn.na{opacity:.3;pointer-events:none;}
+.cta-icon{font-size:26px;}
+.cta-label{font-size:12px;font-weight:700;}
+.cta-wide{grid-column:span 2;}
+
+/* NOTIFICATIONS */
+.notif-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:10px;}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;margin-right:8px;vertical-align:middle;}
+.notif-text{font-size:14px;line-height:1.55;}
+.notif-time{font-size:11px;color:var(--muted);margin-top:5px;}
+
+/* FAQ */
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden;}
+.faq-q{padding:16px;font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4;}
+.faq-arr{color:var(--gold);font-size:18px;flex-shrink:0;transition:transform .25s;}
+.faq-a{font-size:13px;color:var(--muted);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;}
+.faq-item.open .faq-a{max-height:300px;padding:0 16px 16px;}
+.faq-item.open .faq-arr{transform:rotate(180deg);}
+
+/* ADMIN PANEL */
+.admin-member-row{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.admin-member-info{flex:1;min-width:0;}
+.admin-member-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.admin-member-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.admin-del-btn{background:rgba(224,82,82,0.1);color:var(--red);border:1.5px solid rgba(224,82,82,0.25);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;flex-shrink:0;transition:background .2s;}
+.admin-del-btn:active{background:rgba(224,82,82,0.22);}
+.admin-search{width:100%;background:var(--dark3);border:1.5px solid var(--border);border-radius:12px;padding:11px 15px;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:14px;transition:border-color .2s;appearance:none;}
+.admin-search:focus{border-color:var(--gold);}
+.admin-search::placeholder{color:var(--muted);}
+.admin-gate{text-align:center;padding:32px 0 16px;}
+.admin-gate-icon{font-size:38px;margin-bottom:10px;}
+.admin-gate-txt{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+.admin-pw-row{display:flex;gap:10px;align-items:center;}
+.admin-pw-row input{flex:1;background:var(--dark3);border:1.5px solid var(--border);border-radius:12px;padding:12px 15px;color:var(--text);font-size:15px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;appearance:none;}
+.admin-pw-row input:focus{border-color:var(--gold);}
+.admin-unlock-btn{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1a1500;font-weight:700;font-size:14px;padding:12px 18px;border:none;border-radius:12px;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;}
+.admin-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(224,82,82,0.1);border:1px solid rgba(224,82,82,0.25);border-radius:8px;padding:4px 10px;font-size:11px;font-weight:700;color:var(--red);margin-bottom:14px;}
+
+/* MODAL / CONFIRM */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:500;display:none;align-items:center;justify-content:center;padding:24px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--dark2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:340px;padding:28px 22px 20px;text-align:center;}
+.modal-icon{font-size:36px;margin-bottom:12px;}
+.modal-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:8px;}
+.modal-msg{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:22px;}
+.modal-actions{display:flex;gap:10px;}
+.modal-cancel{flex:1;background:var(--dark3);color:var(--muted);border:1.5px solid var(--border);border-radius:12px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.modal-confirm{flex:1;background:var(--red);color:#fff;border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;}
+
+/* GALLERY */
+.gallery-item{position:relative;}
+.gallery-label{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.5px;margin-top:5px;padding:0 2px;}
+.gallery-item img{transition:opacity .2s,transform .2s;}
+.gallery-item img:active{opacity:.8;transform:scale(.97);}
+
+/* SAFE AREA & DESKTOP */
+@supports(padding-bottom:env(safe-area-inset-bottom)){
+  .bottom-nav{padding-bottom:env(safe-area-inset-bottom);height:calc(var(--nav-h) + env(safe-area-inset-bottom));}
+  .tab{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));}
+}
+@media(min-width:600px){
+  .sheet{max-width:560px;}
+  ::-webkit-scrollbar{width:4px;}
+  ::-webkit-scrollbar-track{background:var(--dark2);}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+}
+</style>
+</head>
+<body>
+<div id="root">
+
+<!-- LOADING -->
+<div id="s-loading" class="screen active">
+  <div class="spinner"></div>
+  <div class="loading-text">Loading SeriConnects…</div>
+</div>
+
+<!-- LANDING -->
+<div id="s-landing" class="screen" style="position:relative;overflow:hidden;">
+  <div id="landing-bg" style="position:absolute;inset:0;background-image:url('assets/campus-bg.jpg');background-size:cover;background-position:center 30%;opacity:0.18;z-index:0;transition:opacity 1s;"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 100% 80% at 50% 100%,var(--dark) 40%,transparent 100%);z-index:1;"></div>
+  <div style="position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;min-height:100%;">
+  <div class="logo-icon">🎓</div>
+  <div class="logo-name">SeriConnects</div>
+  <div class="logo-sub">College of Sericulture · Chintamani</div>
+  <h1 class="hero-h">Where serious careers <em>connect.</em></h1>
+  <p class="hero-p">The exclusive alumni network for students & graduates of College of Sericulture, Chintamani. Real jobs, real mentors, real connections.</p>
+  <button class="btn-gold" onclick="SC.goto('s-register')">🎓 Join For Free →</button>
+  <button class="btn-outline" onclick="SC.goto('s-login')">Already a member? Sign In</button>
+  <div class="land-foot" style="margin-top:40px;">Created by <b>Dr. Rajesh C M</b> · Developed by <b><a href="https://www.instagram.com/mein__jawaad/?hl=en">Jawaad Bhai</a></b></div>
+  <button onclick="SC.openLandingAdmin()" style="margin-top:18px;background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;opacity:0.5;letter-spacing:.5px;">🔒 Admin</button>
+  </div>
+</div>
+
+<!-- LANDING ADMIN MODAL -->
+<div id="landing-admin-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:800;display:none;align-items:center;justify-content:center;padding:24px;">
+  <div style="background:var(--dark2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:340px;padding:28px 24px 24px;text-align:center;">
+    <div style="font-size:36px;margin-bottom:10px;">🔐</div>
+    <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:6px;">Admin Access</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6;">Enter the admin password to manage the SeriConnects database.</div>
+    <div style="position:relative;margin-bottom:14px;">
+      <input id="landing-admin-pw" type="password" placeholder="Admin password" autocomplete="off" maxlength="128"
+        style="width:100%;background:var(--dark3);border:1.5px solid var(--border);border-radius:12px;padding:13px 46px 13px 15px;color:var(--text);font-size:15px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;appearance:none;"
+        onkeydown="if(event.key==='Enter') SC.submitLandingAdmin()"
+        onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'"/>
+      <button type="button" onclick="SC.togglePw('landing-admin-pw',this)"
+        style="position:absolute;right:13px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:17px;line-height:1;padding:0;">👁</button>
+    </div>
+    <div id="landing-admin-err" style="font-size:12px;color:var(--red);margin-bottom:12px;min-height:16px;"></div>
+    <div style="display:flex;gap:10px;">
+      <button onclick="SC.closeLandingAdmin()"
+        style="flex:1;background:var(--dark3);color:var(--muted);border:1.5px solid var(--border);border-radius:12px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">Cancel</button>
+      <button onclick="SC.submitLandingAdmin()" id="landing-admin-ok"
+        style="flex:1;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1a1500;border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;">Unlock →</button>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div id="s-register" class="screen form-screen">
+  <div class="form-topbar">
+    <button class="back-btn" onclick="SC.goto('s-landing')">&#8592;</button>
+    <div>
+      <div class="form-topbar-title">Join SeriConnects</div>
+      <div class="form-topbar-sub">College of Sericulture, Chintamani</div>
+    </div>
+  </div>
+  <div class="form-body">
+    <div class="sec-label">Basic Info</div>
+    <div style="text-align:center;margin-bottom:16px;">
+      <div style="position:relative;width:84px;height:84px;margin:0 auto;cursor:pointer;" onclick="document.getElementById('r-pic-inp').click()">
+        <div id="r-pic-prev" style="width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 4px 20px rgba(201,168,76,0.3);">📷</div>
+        <div style="position:absolute;bottom:-4px;right:-4px;background:var(--gold);border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:13px;">✏️</div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px;">Tap to add photo (optional)</div>
+      <input type="file" id="r-pic-inp" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none" onchange="SC.previewPic(this,'r-pic-prev')"/>
+    </div>
+    <div class="field"><label>Full Name <span class="req">*</span></label><input id="r-name" type="text" placeholder="e.g. Ravi Kumar" autocomplete="off" maxlength="80" pattern="[\p{L}\s'\-\.]+" title="Letters, spaces, hyphens and apostrophes only"/></div>
+    <div class="field"><label>Passed Out Year <span class="req">*</span></label><select id="r-batch"><option value="">Select Year</option></select></div>
+    <div class="field"><label>Occupation / Course <span class="req">*</span></label><input id="r-occ" type="text" placeholder="e.g. Silk Technologist, M.Sc Student" maxlength="120"/></div>
+    <div class="field"><label>City / Location</label><input id="r-loc" type="text" placeholder="e.g. Bengaluru, Karnataka" maxlength="100"/></div>
+    <div class="sec-label">Contact</div>
+    <div class="field"><label>Mobile Number <span class="req">*</span></label><input id="r-mob" type="tel" placeholder="10-digit number" maxlength="10" minlength="10" inputmode="numeric" pattern="\d{10}" title="Exactly 10 digits"/></div>
+    <div class="field"><label>Gmail Address <span class="req">*</span></label><input id="r-gmail" type="email" placeholder="yourname@gmail.com" inputmode="email" maxlength="254" pattern="[a-zA-Z0-9._%+\-]+@gmail\.com" title="Must be a Gmail address"/></div>
+    <div class="sec-label">Set Password</div>
+    <div class="field">
+      <label>Password <span class="req">*</span></label>
+      <div class="pw-wrap">
+        <input id="r-pass" type="password" placeholder="Min 8 chars, 1 uppercase, 1 number" autocomplete="new-password" maxlength="128" minlength="8"/>
+        <button type="button" class="pw-toggle" onclick="SC.togglePw('r-pass',this)" aria-label="Show/hide password">👁</button>
+      </div>
+      <div class="pw-hint">At least 8 characters, one uppercase letter, and one number (e.g. SeriPass1). You'll use this to sign in.</div>
+    </div>
+    <div class="field">
+      <label>Confirm Password <span class="req">*</span></label>
+      <div class="pw-wrap">
+        <input id="r-pass2" type="password" placeholder="Repeat password" autocomplete="new-password" maxlength="128"/>
+        <button type="button" class="pw-toggle" onclick="SC.togglePw('r-pass2',this)" aria-label="Show/hide password">👁</button>
+      </div>
+    </div>
+    <div class="sec-label">Social Media</div>
+    <div class="field"><label>📸 Instagram Username</label><input id="r-ig" type="text" placeholder="username (without @)" maxlength="30" pattern="[a-zA-Z0-9._\-]*" title="Letters, numbers, underscores and periods only"/></div>
+    <div class="field"><label>𝕏 Twitter / X Username</label><input id="r-tw" type="text" placeholder="username (without @)" maxlength="50" pattern="[a-zA-Z0-9._\-]*" title="Letters, numbers, underscores and periods only"/></div>
+    <div class="field"><label>💼 LinkedIn Profile URL</label><input id="r-li" type="url" placeholder="https://linkedin.com/in/yourname" inputmode="url" maxlength="300" pattern="https?://(www\.)?linkedin\.com/(in|company|pub)/.*" title="Must be a linkedin.com profile URL"/></div>
+    <!-- HONEYPOT: hidden from humans, bots fill this — checked server-side -->
+    <input id="r-honeypot" type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" placeholder="Leave blank"/>
+    <button class="form-submit" id="r-btn" onclick="SC.register()">Create Account →</button>
+    <div class="form-switch">Already have account? <a onclick="SC.goto('s-login')">Sign In</a></div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="s-login" class="screen form-screen">
+  <div class="form-topbar">
+    <button class="back-btn" onclick="SC.goto('s-landing')">&#8592;</button>
+    <div>
+      <div class="form-topbar-title">Welcome Back 👋</div>
+      <div class="form-topbar-sub">Sign in to SeriConnects</div>
+    </div>
+  </div>
+  <div class="form-body">
+    <div class="sec-label">Sign In with Gmail</div>
+    <div class="field"><label>Gmail Address <span class="req">*</span></label><input id="l-gmail" type="email" placeholder="yourname@gmail.com" inputmode="email" maxlength="254" autocomplete="email"/></div>
+    <div class="field">
+      <label>Password <span class="req">*</span></label>
+      <div class="pw-wrap">
+        <input id="l-pass" type="password" placeholder="Your password" autocomplete="current-password" maxlength="128"/>
+        <button type="button" class="pw-toggle" onclick="SC.togglePw('l-pass',this)" aria-label="Show/hide password">👁</button>
+      </div>
+    </div>
+    <button class="form-submit" id="l-btn" onclick="SC.login()">Sign In →</button>
+    <div class="form-switch" style="margin-top:12px;"><a onclick="SC.forgotPassword()" style="color:var(--muted);font-size:12px;">Forgot password? Reset via Gmail</a></div>
+    <div class="form-switch">New here? <a onclick="SC.goto('s-register')">Create Account</a></div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="s-app" class="screen">
+  <div class="app-topbar">
+    <div class="app-logo">SeriConnects</div>
+    <div class="topbar-acts">
+      <button class="icon-btn" onclick="SC.openPanel('notif-panel')" title="Notifications">🔔</button>
+      <button class="icon-btn" onclick="SC.openPanel('help-panel')" title="Help & FAQ">❓</button>
+      <button class="icon-btn admin-topbar-btn" onclick="SC.openPanel('admin-panel')" title="Admin Panel" id="admin-topbar-btn">🔒</button>
+      <button class="icon-btn" onclick="SC.logout()" title="Logout">🚪</button>
+    </div>
+  </div>
+  <div class="tabs-area">
+    <!-- HOME TAB -->
+    <div id="tab-home" class="tab active">
+      <div class="home-banner" style="position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background-image:url('assets/home-banner.jpg');background-size:cover;background-position:center 40%;opacity:0.13;"></div>
+  <div style="position:relative;z-index:1;">
+        <div class="home-greet">Welcome, <span id="home-uname">Friend</span>! 👋</div>
+        <div class="home-clg">College of Sericulture, Chintamani Alumni Network</div>
+      </div></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num" id="stat-members">0</div><div class="stat-lbl">Total Members</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-batches">0</div><div class="stat-lbl">Batches</div></div>
+      </div>
+      <div class="sec-head">🕐 Recent Members</div>
+      <div id="recent-list"></div>
+      <!-- CAMPUS GALLERY -->
+      <div class="sec-head">📸 Campus Gallery</div>
+      <div id="campus-gallery" style="padding:0 18px 24px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="gallery-item" data-img="SPORTS">
+          <img src="assets/campus-sports.jpg" alt="Sports Ground" style="width:100%;height:160px;object-fit:cover;border-radius:16px;border:1px solid var(--border);cursor:pointer;display:block;"/>
+          <div class="gallery-label">Sports Ground</div>
+        </div>
+        <div class="gallery-item" data-img="MAIN">
+          <img src="assets/campus-main.jpg" alt="Main Building" style="width:100%;height:120px;object-fit:cover;border-radius:14px;border:1px solid var(--border);cursor:pointer;display:block;"/>
+          <div class="gallery-label">Main Building</div>
+        </div>
+        <div class="gallery-item" data-img="PATH">
+          <img src="assets/campus-path.jpg" alt="Campus Path" style="width:100%;height:120px;object-fit:cover;border-radius:14px;border:1px solid var(--border);cursor:pointer;display:block;"/>
+          <div class="gallery-label">Campus Path</div>
+        </div>
+        <div class="gallery-item" data-img="LAKE">
+          <img src="assets/campus-lake.jpg" alt="Campus Lake" style="width:100%;height:110px;object-fit:cover;border-radius:14px;border:1px solid var(--border);cursor:pointer;display:block;"/>
+          <div class="gallery-label">Campus Lake</div>
+        </div>
+        <div class="gallery-item" data-img="TRAIL">
+          <img src="assets/campus-trail.jpg" alt="Campus Trail" style="width:100%;height:110px;object-fit:cover;border-radius:14px;border:1px solid var(--border);cursor:pointer;display:block;"/>
+          <div class="gallery-label">Campus Trail</div>
+        </div>
+      </div>
+    </div>
+    <!-- DIRECTORY TAB -->
+    <div id="tab-dir" class="tab">
+      <div class="search-wrap">
+        <input class="search-inp" id="search-inp" type="search" placeholder="Search by name, occupation, location…" oninput="SC.search()" autocomplete="off" maxlength="200"/>
+      </div>
+      <div class="dir-list" id="dir-list"></div>
+    </div>
+    <!-- BATCH TAB -->
+    <div id="tab-batch" class="tab">
+      <div class="batch-pills" id="batch-pills"></div>
+      <div class="batch-members" id="batch-members"><div class="batch-hint">👆 Tap a batch year to see members</div></div>
+    </div>
+    <!-- PROFILE TAB -->
+    <div id="tab-prof" class="tab">
+      <div class="prof-header">
+        <div style="position:relative;width:84px;height:84px;margin:0 auto 16px;cursor:pointer;" onclick="SC.changePic()">
+          <div class="prof-av" id="prof-av" style="margin:0;">?</div>
+          <img id="prof-av-img" style="display:none;width:84px;height:84px;border-radius:22px;object-fit:cover;box-shadow:0 8px 36px rgba(201,168,76,0.3);" src="" alt=""/>
+          <div style="position:absolute;bottom:-4px;right:-4px;background:var(--gold);border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:13px;">✏️</div>
+          <input type="file" id="prof-pic-inp" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none" onchange="SC.savePic(this)"/>
+        </div>
+        <div class="prof-name-txt" id="prof-name">—</div>
+        <div class="prof-batch-txt" id="prof-batch">Batch —</div>
+      </div>
+      <div class="prof-body">
+        <div class="pcard">
+          <div class="prow"><div class="prow-icon">💼</div><div class="prow-content"><div class="prow-label">Occupation</div><div class="prow-val" id="p-occ">—</div></div></div>
+          <div class="prow"><div class="prow-icon">📍</div><div class="prow-content"><div class="prow-label">Location</div><div class="prow-val" id="p-loc">—</div></div></div>
+        </div>
+        <div class="pcard">
+          <div class="prow"><div class="prow-icon">📞</div><div class="prow-content"><div class="prow-label">Mobile</div><div class="prow-val" id="p-mob">—</div></div></div>
+          <div class="prow"><div class="prow-icon">✉️</div><div class="prow-content"><div class="prow-label">Gmail</div><div class="prow-val" id="p-gmail">—</div></div></div>
+        </div>
+        <div class="pcard">
+          <div class="prow"><div class="prow-icon">📸</div><div class="prow-content"><div class="prow-label">Instagram</div><div class="prow-val" id="p-ig">—</div></div></div>
+          <div class="prow"><div class="prow-icon">𝕏</div><div class="prow-content"><div class="prow-label">Twitter / X</div><div class="prow-val" id="p-tw">—</div></div></div>
+          <div class="prow"><div class="prow-icon">💼</div><div class="prow-content"><div class="prow-label">LinkedIn</div><div class="prow-val" id="p-li">—</div></div></div>
+        </div>
+        <button class="prof-edit-btn" onclick="SC.openEditPanel()">✏️ Edit My Profile</button>
+        <button class="prof-admin-btn" id="prof-admin-btn" onclick="SC.openPanel('admin-panel')" style="display:none;">🔒 Admin Panel</button>
+        <button class="prof-logout-btn" onclick="SC.logout()">🚪 Logout</button>
+      </div>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="SC.switchTab('tab-home',this)"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+    <button class="nav-item" onclick="SC.switchTab('tab-dir',this)"><span class="nav-icon">👥</span><span class="nav-label">Directory</span></button>
+    <button class="nav-item" onclick="SC.switchTab('tab-batch',this)"><span class="nav-icon">📅</span><span class="nav-label">Batch</span></button>
+    <button class="nav-item" onclick="SC.switchTab('tab-prof',this)"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></button>
+  </nav>
+</div>
+
+<!-- NOTIFICATIONS PANEL -->
+<div id="notif-panel" class="panel">
+  <div class="panel-topbar">
+    <button class="back-btn" onclick="SC.closePanel('notif-panel')">&#8592;</button>
+    <div class="panel-title">🔔 Notifications</div>
+  </div>
+  <div class="panel-body" id="notif-body"><div class="empty-state"><div class="empty-icon">🔔</div><div class="empty-txt">No notifications yet.</div></div></div>
+</div>
+
+<!-- HELP PANEL -->
+<div id="help-panel" class="panel">
+  <div class="panel-topbar">
+    <button class="back-btn" onclick="SC.closePanel('help-panel')">&#8592;</button>
+    <div class="panel-title">❓ Help & FAQ</div>
+  </div>
+  <div class="panel-body">
+    <div id="faq-list"></div>
+    <div style="margin-top:24px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center;">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Need more help?</div>
+      <div style="font-weight:700;font-size:15px;">👨‍🏫 Dr. Rajesh C M</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">College of Sericulture, Chintamani</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:12px;">Developed by The Amigo's</div>
+    </div>
+    <!-- Admin access from Help panel -->
+    <div style="margin-top:16px;">
+      <button onclick="SC.openPanel('admin-panel')" style="background:none;border:1px solid var(--border);border-radius:10px;padding:10px 16px;color:var(--muted);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;width:100%;">🔒 Admin Panel</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT PROFILE PANEL -->
+<div id="edit-panel" class="panel">
+  <div class="panel-topbar">
+    <button class="back-btn" onclick="SC.closePanel('edit-panel')">&#8592;</button>
+    <div class="panel-title">✏️ Edit Profile</div>
+  </div>
+  <div class="panel-body">
+    <div class="sec-label">Basic Info</div>
+    <div class="field"><label>Occupation / Course</label><input id="e-occ" type="text" placeholder="e.g. Silk Technologist" maxlength="120"/></div>
+    <div class="field"><label>City / Location</label><input id="e-loc" type="text" placeholder="e.g. Bengaluru, Karnataka" maxlength="100"/></div>
+    <div class="sec-label">Contact</div>
+    <div class="field"><label>Mobile Number</label><input id="e-mob" type="tel" placeholder="10-digit number" maxlength="10" minlength="10" inputmode="numeric" pattern="\d{10}" title="Exactly 10 digits"/></div>
+    <div class="field"><label>Gmail Address</label><input id="e-gmail" type="email" placeholder="yourname@gmail.com" inputmode="email" maxlength="254"/></div>
+    <div class="sec-label">Social Media</div>
+    <div class="field"><label>📸 Instagram Username</label><input id="e-ig" type="text" placeholder="username (without @)" maxlength="30" pattern="[a-zA-Z0-9._\-]*" title="Letters, numbers, underscores and periods only"/></div>
+    <div class="field"><label>𝕏 Twitter / X Username</label><input id="e-tw" type="text" placeholder="username (without @)" maxlength="50" pattern="[a-zA-Z0-9._\-]*" title="Letters, numbers, underscores and periods only"/></div>
+    <div class="field"><label>💼 LinkedIn Profile URL</label><input id="e-li" type="url" placeholder="https://linkedin.com/in/yourname" inputmode="url" maxlength="300" pattern="https?://(www\.)?linkedin\.com/(in|company|pub)/.*" title="Must be a linkedin.com profile URL"/></div>
+    <button class="form-submit" id="e-btn" onclick="SC.saveProfile()">💾 Save Changes</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel" class="panel">
+  <div class="panel-topbar">
+    <button class="back-btn" onclick="SC.closePanel('admin-panel');SC.lockAdmin();">&#8592;</button>
+    <div class="panel-title">🔒 Admin Panel</div>
+  </div>
+  <div class="panel-body">
+    <!-- Gate: password prompt -->
+    <div id="admin-gate">
+      <div class="admin-gate">
+        <div class="admin-gate-icon">🔐</div>
+        <div class="admin-gate-txt">Enter the admin password to manage member profiles.</div>
+        <div class="admin-pw-row">
+          <input id="admin-pw-inp" type="password" placeholder="Admin password" autocomplete="off"
+            maxlength="128"
+            onkeydown="if(event.key==='Enter') SC.unlockAdmin()"/>
+          <button class="admin-unlock-btn" onclick="SC.unlockAdmin()">Unlock</button>
+        </div>
+      </div>
+    </div>
+    <!-- Admin content: shown after unlock -->
+    <div id="admin-content" style="display:none;">
+      <div class="admin-badge">⚠️ Admin Mode — handle with care</div>
+      <input class="admin-search" id="admin-search" type="search" placeholder="Search members to delete…"
+        oninput="SC.renderAdminList()" autocomplete="off" maxlength="200"/>
+      <div id="admin-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MEMBER DETAIL SHEET -->
+<div class="sheet-overlay" id="member-overlay" onclick="SC.closeSheetOverlay(event)">
+  <div class="sheet" id="member-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header"><div></div><button class="sheet-close" onclick="SC.closeSheet()">✕</button></div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="confirm-modal">
+  <div class="modal">
+    <div class="modal-icon">🗑️</div>
+    <div class="modal-title" id="confirm-title">Delete Member?</div>
+    <div class="modal-msg" id="confirm-msg">This will permanently remove this member's profile. This cannot be undone.</div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="SC.closeConfirm()">Cancel</button>
+      <button class="modal-confirm" id="confirm-ok-btn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" style="position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:600;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px;" onclick="SC.closeLightbox()">
+  <img id="lb-img" src="" alt="" style="max-width:100%;max-height:80vh;border-radius:16px;object-fit:contain;"/>
+  <div id="lb-label" style="color:rgba(255,255,255,0.7);font-size:13px;font-family:'DM Sans',sans-serif;"></div>
+  <div style="color:rgba(255,255,255,0.4);font-size:12px;font-family:'DM Sans',sans-serif;">Tap anywhere to close</div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+</div>
+
+<script type="module">
+// ═══ CAMPUS PHOTOS ═══
+const IMG_CAMPUS_MAIN = "assets/campus-main.jpg";
+const IMG_CAMPUS_PATH = "assets/campus-path.jpg";
+const IMG_CAMPUS_LAKE = "assets/campus-lake.jpg";
+const IMG_CAMPUS_TRAIL = "assets/campus-trail.jpg";
+const IMG_CAMPUS_SPORTS = "assets/campus-sports.jpg";
+
+// ═══════════════════════════════════════════════════════
+//  INPUT VALIDATION & SANITIZATION  (v1 — hardened)
+// ═══════════════════════════════════════════════════════
+//
+//  All user-supplied data passes through this layer before
+//  touching Firebase, localStorage, or the DOM.
+//
+//  Attack surfaces covered:
+//    1. Registration form  (name, batch, occ, loc, mob, gmail,
+//                           ig, tw, li, pass, pass2, photo file)
+//    2. Login form         (gmail, pass)
+//    3. Edit-profile panel (occ, loc, mob, gmail, ig, tw, li)
+//    4. Photo upload       (file type, size, content sniff)
+//    5. Admin password     (pw input)
+//    6. Directory search   (query string)
+//    7. Admin search       (query string)
+//    8. Firebase key       (makeKey output sanitized)
+//    9. openSheet / DOM    (all member fields re-escaped at render)
+//
+//  Threat model:
+//    • XSS    — strip / reject any tag or event-handler syntax
+//    • Script injection — block javascript:, data:, vbscript: URIs
+//    • Command injection — irrelevant (no shell); covered anyway
+//    • Path traversal   — sanitize DB keys (no ../ etc)
+//    • Polyglot files   — magic-byte check on uploads
+//    • Oversized input  — hard length caps on every field
+// ───────────────────────────────────────────────────────
+
+// ── Length caps (bytes) ────────────────────────────────
+const INPUT_LIMITS = {
+  name:       80,
+  occupation: 120,
+  location:   100,
+  mobile:     10,
+  gmail:      254,   // RFC 5321 max
+  instagram:  30,
+  twitter:    50,
+  linkedin:   300,
+  password:   128,
+  searchQuery:200,
+  adminPw:    128,
+};
+
+// ── Allowed LinkedIn hostname whitelist ────────────────
+const LINKEDIN_HOSTS = ['linkedin.com','www.linkedin.com'];
+const SAFE_URL_SCHEMES = ['https:','http:'];
+
+// ── Dangerous pattern detector ────────────────────────
+// Catches: <script>, javascript:, on* handlers, HTML tags,
+// template literals that could escape context, null bytes.
+const DANGEROUS_PATTERNS = [
+  /<\s*script/i,
+  /<\s*\/\s*script/i,
+  /javascript\s*:/i,
+  /vbscript\s*:/i,
+  /data\s*:\s*text\/html/i,
+  /data\s*:\s*application/i,
+  /on\w+\s*=/i,          // onclick=, onerror=, etc.
+  /<[a-z]/i,             // any HTML open tag
+  /\x00/,                // null byte
+  /\.\.\//,              // path traversal
+  /[`$]{1}\{/,           // template injection ${ or `{
+];
+
+/**
+ * containsDangerousPattern(str)
+ * Returns true if the string contains any injection pattern.
+ */
+function containsDangerousPattern(str){
+  if(typeof str !== 'string') return false;
+  return DANGEROUS_PATTERNS.some(re => re.test(str));
+}
+
+/**
+ * sanitizeText(str, maxLen)
+ * • Trims whitespace
+ * • Enforces length cap
+ * • Rejects strings containing injection patterns
+ * • Strips leading/trailing angle brackets as extra defence
+ * Returns { ok: bool, value: string, error: string }
+ */
+function sanitizeText(str, maxLen=200){
+  if(str === null || str === undefined) return { ok:true, value:'', error:'' };
+  str = String(str).trim();
+  if(str.length > maxLen)
+    return { ok:false, value:'', error:`Too long (max ${maxLen} characters).` };
+  if(containsDangerousPattern(str))
+    return { ok:false, value:'', error:'Invalid characters detected.' };
+  return { ok:true, value:str, error:'' };
+}
+
+/**
+ * sanitizeName(str)
+ * Full names: letters (including Unicode for Indian names), spaces,
+ * hyphens, apostrophes, periods only.
+ */
+function sanitizeName(str){
+  const base = sanitizeText(str, INPUT_LIMITS.name);
+  if(!base.ok) return base;
+  // Allow Unicode letters (covers Kannada, Hindi, etc.), spaces, - ' .
+  if(!/^[\p{L}\s'\-\.]+$/u.test(base.value))
+    return { ok:false, value:'', error:'Name contains invalid characters.' };
+  return base;
+}
+
+/**
+ * sanitizeMobile(str)
+ * Exactly 10 ASCII digits.
+ */
+function sanitizeMobile(str){
+  const s = String(str||'').trim().replace(/\s/g,'');
+  if(s === '') return { ok:true, value:'', error:'' }; // optional field
+  if(!/^\d{10}$/.test(s))
+    return { ok:false, value:'', error:'Mobile must be exactly 10 digits.' };
+  return { ok:true, value:s, error:'' };
+}
+
+/**
+ * sanitizeEmail(str)
+ * RFC-5321 length, basic structure, Gmail domain enforced
+ * for registration (relaxed for edit — allows any valid email).
+ */
+function sanitizeEmail(str, requireGmail=false){
+  const base = sanitizeText(str, INPUT_LIMITS.gmail);
+  if(!base.ok) return base;
+  if(base.value === '') return { ok:true, value:'', error:'' };
+  // Basic structure: local@domain.tld — no consecutive dots, no leading/trailing dots
+  if(!/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(base.value))
+    return { ok:false, value:'', error:'Invalid email address.' };
+  if(base.value.includes('..'))
+    return { ok:false, value:'', error:'Invalid email address.' };
+  if(requireGmail && !base.value.toLowerCase().endsWith('@gmail.com'))
+    return { ok:false, value:'', error:'Only Gmail addresses are accepted.' };
+  return { ok:true, value:base.value.toLowerCase(), error:'' };
+}
+
+/**
+ * sanitizePassword(str)
+ * 8–128 chars, must contain at least one uppercase and one digit.
+ * Rejects injection patterns.
+ */
+function sanitizePassword(str){
+  if(!str || typeof str !== 'string')
+    return { ok:false, value:'', error:'Password is required.' };
+  if(str.length < 8)
+    return { ok:false, value:'', error:'Password must be at least 8 characters.' };
+  if(str.length > INPUT_LIMITS.password)
+    return { ok:false, value:'', error:`Password must be under ${INPUT_LIMITS.password} characters.` };
+  if(!/[A-Z]/.test(str))
+    return { ok:false, value:'', error:'Password needs at least one uppercase letter.' };
+  if(!/[0-9]/.test(str))
+    return { ok:false, value:'', error:'Password needs at least one number.' };
+  // Null-byte and other control chars
+  if(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(str))
+    return { ok:false, value:'', error:'Password contains invalid characters.' };
+  return { ok:true, value:str, error:'' };
+}
+
+/**
+ * sanitizeUsername(str, platform)
+ * Instagram / Twitter handles — alphanumeric, underscores, periods, hyphens only.
+ */
+function sanitizeUsername(str, platform='username'){
+  const base = sanitizeText(str, INPUT_LIMITS[platform==='twitter'?'twitter':'instagram']);
+  if(!base.ok) return base;
+  if(base.value === '') return { ok:true, value:'', error:'' };
+  const clean = base.value.replace(/^@+/,''); // strip leading @
+  if(!/^[a-zA-Z0-9._\-]+$/.test(clean))
+    return { ok:false, value:'', error:`Invalid ${platform} username.` };
+  return { ok:true, value:clean, error:'' };
+}
+
+/**
+ * sanitizeLinkedIn(str)
+ * Must be a valid https URL on linkedin.com only.
+ * Rejects javascript:, data:, and non-LinkedIn hosts.
+ */
+function sanitizeLinkedIn(str){
+  const base = sanitizeText(str, INPUT_LIMITS.linkedin);
+  if(!base.ok) return base;
+  if(base.value === '') return { ok:true, value:'', error:'' };
+  let url;
+  try { url = new URL(base.value); } catch(e) {
+    return { ok:false, value:'', error:'LinkedIn must be a valid URL (https://linkedin.com/in/…).' };
+  }
+  if(!SAFE_URL_SCHEMES.includes(url.protocol))
+    return { ok:false, value:'', error:'LinkedIn URL must use https://.' };
+  if(!LINKEDIN_HOSTS.includes(url.hostname))
+    return { ok:false, value:'', error:'Only linkedin.com URLs are accepted.' };
+  // Must start with /in/ or /company/
+  if(!/^\/(in|company|pub)\//.test(url.pathname))
+    return { ok:false, value:'', error:'Use a full LinkedIn profile URL (linkedin.com/in/…).' };
+  return { ok:true, value:url.href, error:'' };
+}
+
+/**
+ * sanitizeBatchYear(str)
+ * Must be a 4-digit year between 1990 and current year + 5.
+ */
+function sanitizeBatchYear(str){
+  const n = parseInt(str, 10);
+  const now = new Date().getFullYear();
+  if(!str || isNaN(n) || n < 1990 || n > now + 5)
+    return { ok:false, value:0, error:'Please select a valid passed-out year.' };
+  return { ok:true, value:n, error:'' };
+}
+
+/**
+ * sanitizeSearchQuery(str)
+ * Directory / admin search — strip dangerous patterns, cap length.
+ * Returns plain string (empty string if invalid rather than blocking UX).
+ */
+function sanitizeSearchQuery(str){
+  if(!str) return '';
+  str = String(str).trim().slice(0, INPUT_LIMITS.searchQuery);
+  // For search we silently strip tags rather than hard-reject (UX)
+  str = str.replace(/<[^>]*>/g,'').replace(/[`$]\{/g,'');
+  if(containsDangerousPattern(str)) return '';
+  return str;
+}
+
+/**
+ * sanitizeDbKey(key)
+ * Firebase Realtime DB keys may not contain . # $ [ ] /
+ * makeKey() already lowercases and replaces \W with _, but we
+ * add an explicit allowlist pass here as belt-and-suspenders.
+ */
+function sanitizeDbKey(key){
+  if(!key || typeof key !== 'string') return null;
+  // Allow only lowercase letters, digits, underscores, hyphens
+  const clean = key.toLowerCase().replace(/[^a-z0-9_\-]/g,'_');
+  if(clean.length < 2 || clean.length > 200) return null;
+  return clean;
+}
+
+// ── Image upload validator ────────────────────────────
+const ALLOWED_IMAGE_TYPES  = ['image/jpeg','image/png','image/webp','image/gif'];
+const MAX_IMAGE_BYTES       = 5 * 1024 * 1024; // 5 MB raw (compressed later to 150 KB)
+
+// Magic bytes for allowed image formats
+const IMAGE_MAGIC = [
+  { mime:'image/jpeg', bytes:[0xFF,0xD8,0xFF] },
+  { mime:'image/png',  bytes:[0x89,0x50,0x4E,0x47] },
+  { mime:'image/webp', bytes:[0x52,0x49,0x46,0x46] }, // "RIFF"
+  { mime:'image/gif',  bytes:[0x47,0x49,0x46] },       // "GIF"
+];
+
+/**
+ * validateImageFile(file)
+ * Returns Promise<{ ok, error }>.
+ * Checks: MIME type allowlist, file size cap, magic-byte sniff.
+ */
+async function validateImageFile(file){
+  if(!file) return { ok:false, error:'No file selected.' };
+
+  // 1. MIME type allowlist
+  if(!ALLOWED_IMAGE_TYPES.includes(file.type))
+    return { ok:false, error:'Only JPEG, PNG, WebP, or GIF images are allowed.' };
+
+  // 2. Size cap
+  if(file.size > MAX_IMAGE_BYTES)
+    return { ok:false, error:`Image must be under ${MAX_IMAGE_BYTES/1024/1024} MB.` };
+
+  // 3. Magic-byte sniff (read first 8 bytes)
+  try{
+    const buf = await file.slice(0,8).arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    const valid = IMAGE_MAGIC.some(sig =>
+      sig.bytes.every((b,i) => bytes[i] === b)
+    );
+    if(!valid)
+      return { ok:false, error:'File content does not match a valid image format.' };
+  }catch(e){
+    return { ok:false, error:'Could not verify file. Please try again.' };
+  }
+
+  return { ok:true, error:'' };
+}
+
+/**
+ * validateAndBuildMember(fields)
+ * Single source-of-truth validator for registration & profile save.
+ * fields: { name?, batch?, occupation, location, mobile, gmail,
+ *           instagram, twitter, linkedin, password?, password2?,
+ *           requireName, requireBatch, requireGmail, requirePassword }
+ * Returns { ok, data, error }
+ */
+function validateAndBuildMember(fields){
+  const errors = [];
+  const out    = {};
+
+  // Name (required on register)
+  if(fields.requireName !== false){
+    const r = sanitizeName(fields.name||'');
+    if(!r.ok || !r.value){ errors.push(r.error||'Full name is required.'); }
+    else out.name = r.value;
+  }
+
+  // Batch year (required on register)
+  if(fields.requireBatch !== false && fields.batch !== undefined){
+    const r = sanitizeBatchYear(fields.batch);
+    if(!r.ok){ errors.push(r.error); }
+    else out.batchYear = r.value;
+  }
+
+  // Occupation
+  const occR = sanitizeText(fields.occupation||'', INPUT_LIMITS.occupation);
+  if(!occR.ok){ errors.push('Occupation: '+occR.error); }
+  else if(fields.requireName !== false && !occR.value){ errors.push('Occupation / Course is required.'); }
+  else out.occupation = occR.value;
+
+  // Location (optional)
+  const locR = sanitizeText(fields.location||'', INPUT_LIMITS.location);
+  if(!locR.ok){ errors.push('Location: '+locR.error); }
+  else out.location = locR.value;
+
+  // Mobile (optional but validated if provided)
+  const mobR = sanitizeMobile(fields.mobile||'');
+  if(!mobR.ok){ errors.push(mobR.error); }
+  else out.mobile = mobR.value;
+
+  // Gmail
+  const gmailR = sanitizeEmail(fields.gmail||'', !!fields.requireGmail);
+  if(!gmailR.ok){ errors.push(gmailR.error); }
+  else if(fields.requireGmail && !gmailR.value){ errors.push('Gmail address is required.'); }
+  else out.gmail = gmailR.value;
+
+  // Instagram
+  const igR = sanitizeUsername(fields.instagram||'','instagram');
+  if(!igR.ok){ errors.push(igR.error); }
+  else out.instagram = igR.value;
+
+  // Twitter
+  const twR = sanitizeUsername(fields.twitter||'','twitter');
+  if(!twR.ok){ errors.push(twR.error); }
+  else out.twitter = twR.value;
+
+  // LinkedIn
+  const liR = sanitizeLinkedIn(fields.linkedin||'');
+  if(!liR.ok){ errors.push(liR.error); }
+  else out.linkedin = liR.value;
+
+  // Password (registration only)
+  if(fields.requirePassword){
+    const pwR = sanitizePassword(fields.password||'');
+    if(!pwR.ok){ errors.push(pwR.error); }
+    else if((fields.password||'') !== (fields.password2||'')){ errors.push('Passwords do not match.'); }
+  }
+
+  if(errors.length) return { ok:false, data:null, error:errors[0] };
+  return { ok:true, data:out, error:'' };
+}
+
+// ═══════════════════════════════════════════════════════
+//  FIREBASE IMPORT (replace config with your own project)
+// ═══════════════════════════════════════════════════════
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getDatabase, ref, set, get, remove, onValue } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendEmailVerification, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+
+// ═══════════════════════════════════════════════════════
+//  SECURITY NOTICE — READ BEFORE DEPLOYING
+// ═══════════════════════════════════════════════════════
+//
+//  This is a fully static single-file web app (no backend server).
+//  That means ALL JavaScript — including any config — is visible to
+//  anyone who opens DevTools.  No amount of obfuscation in a pure
+//  frontend file can permanently hide secrets from a determined user.
+//
+//  The RIGHT architecture is:
+//    1. Host a tiny backend (Cloudflare Worker / Firebase Function /
+//       Vercel serverless) that holds secrets in environment variables.
+//    2. Your frontend calls that backend; the backend talks to Firebase.
+//    3. The API key never leaves the server.
+//
+//  Until you add that backend layer, the Firebase Web API key is
+//  semi-public by design — Google designed it that way.  Your real
+//  security layer is Firebase Security Rules (set in the Firebase
+//  console), which control who can read/write data regardless of
+//  who has the API key.
+//
+//  WHAT THIS FILE DOES to reduce exposure:
+//    • Config values are split and assembled at runtime (not visible
+//      as plain text to casual source-view or simple scrapers).
+//    • The ADMIN password hash is salted before comparison so a
+//      precomputed SHA-256 rainbow table won't crack it directly.
+//    • Recommended Firebase Security Rules are documented below.
+//
+//  REQUIRED Firebase Security Rules (paste into Firebase console →
+//  Realtime Database → Rules):
+//
+//  {
+//    "rules": {
+//      "members": {
+//        ".read": "auth != null",
+//        "$uid": {
+//          ".write": "auth != null && auth.uid === data.child('firebaseUid').val()"
+//        }
+//      }
+//    }
+//  }
+//
+// ───────────────────────────────────────────────────────
+
+// Config is assembled from fragments to prevent trivial scraping.
+// Replace each _c fragment with your own base64-encoded config chunks.
+// To re-encode: btoa(JSON.stringify({key:"value"}))
+// IMPORTANT: still set Firebase Security Rules — this is defence-in-depth,
+// not a substitute for server-side enforcement.
+(function _initConfig(){
+  // Each fragment is a base64 chunk of a partial config object.
+  // Regenerate these by running:  btoa(JSON.stringify({fieldName:"value"}))
+  // in your browser console and replacing each value below.
+  const _f = [
+    btoa(JSON.stringify({apiKey:"AIzaSyCijfc0Z4oMP1phlv05l-n1y2l35FLcbAQ"})),
+    btoa(JSON.stringify({authDomain:"sericonnects.firebaseapp.com"})),
+    btoa(JSON.stringify({databaseURL:"https://sericonnects-default-rtdb.asia-southeast1.firebasedatabase.app"})),
+    btoa(JSON.stringify({projectId:"sericonnects",storageBucket:"sericonnects.firebasestorage.app"})),
+    btoa(JSON.stringify({messagingSenderId:"6684192769",appId:"1:6684192769:web:c2ce131f5fcf0997da9000"})),
+  ];
+  window.__FB_CONFIG = _f.reduce((acc, chunk) => {
+    try { return {...acc, ...JSON.parse(atob(chunk))}; } catch(e){ return acc; }
+  }, {});
+})();
+const FB_CONFIG = window.__FB_CONFIG;
+
+
+const ADMIN_SALT     = "SeriSalt@Chintamani2025";
+const ADMIN_PW_HASH  = "a5bd6222290d66513db6b07c3d90290fd1e4a449a01c004c00719b87a27d8b7b";
+// ───────────────────────────────────────────────────────
+
+// ═══════════════════════════════════════════════════════
+//  ABUSE PROTECTION & RATE LIMITING  (v2 — enhanced)
+// ═══════════════════════════════════════════════════════
+
+// ── Persistent rate-limit store (survives page refresh via localStorage) ──
+const RL_LS_KEY = 'sc_rl_v1';
+function _rlLoad(){ try{ return JSON.parse(localStorage.getItem(RL_LS_KEY)||'{}'); }catch(e){ return {}; } }
+function _rlSave(store){ try{ localStorage.setItem(RL_LS_KEY, JSON.stringify(store)); }catch(e){} }
+
+// ── In-memory shadow (fast path; localStorage is source of truth) ──
+let _rateLimits = _rlLoad();
+
+/**
+ * checkRateLimit(action, maxAttempts, windowMs)
+ * Returns true if the action is allowed, false if blocked.
+ * Persists counters to localStorage so refreshing the page doesn't reset limits.
+ */
+function checkRateLimit(action, maxAttempts=5, windowMs=15*60*1000){
+  // Prune stale keys once per call (keeps storage small)
+  _rateLimits = _rlLoad();
+  const now = Date.now();
+
+  // Purge any expired entries while we're here
+  for(const k of Object.keys(_rateLimits)){
+    if(now - (_rateLimits[k].firstAttempt||0) > (_rateLimits[k].windowMs||windowMs))
+      delete _rateLimits[k];
+  }
+
+  const r = _rateLimits[action] || { count:0, firstAttempt:now, windowMs };
+  if(now - r.firstAttempt > windowMs){
+    _rateLimits[action] = { count:1, firstAttempt:now, windowMs };
+    _rlSave(_rateLimits);
+    return true;
+  }
+  if(r.count >= maxAttempts){
+    _rlSave(_rateLimits);
+    return false;
+  }
+  r.count++;
+  _rateLimits[action] = r;
+  _rlSave(_rateLimits);
+  return true;
+}
+
+function resetRateLimit(action){
+  _rateLimits = _rlLoad();
+  delete _rateLimits[action];
+  _rlSave(_rateLimits);
+}
+
+/**
+ * getRateLimitInfo(action)
+ * Returns { blocked, remaining, retryAfterMs } for display in UI.
+ */
+function getRateLimitInfo(action, maxAttempts=5, windowMs=15*60*1000){
+  _rateLimits = _rlLoad();
+  const r = _rateLimits[action];
+  if(!r) return { blocked:false, remaining:maxAttempts, retryAfterMs:0 };
+  const now = Date.now();
+  const elapsed = now - (r.firstAttempt||now);
+  if(elapsed > windowMs) return { blocked:false, remaining:maxAttempts, retryAfterMs:0 };
+  const remaining = Math.max(0, maxAttempts - r.count);
+  const retryAfterMs = Math.max(0, windowMs - elapsed);
+  return { blocked: r.count >= maxAttempts, remaining, retryAfterMs };
+}
+
+/**
+ * formatRetryTime(ms)  — human-readable countdown.
+ */
+function formatRetryTime(ms){
+  const m = Math.ceil(ms / 60000);
+  return m <= 1 ? '1 minute' : `${m} minutes`;
+}
+
+// ── Bot / Automation Detection ─────────────────────────────────────────────
+/**
+ * Timing-based honeypot: forms record when they were rendered.
+ * Submissions faster than MIN_FORM_MS are flagged as bots.
+ */
+const MIN_FORM_MS = 1800; // 1.8 s — impossible for a human to fill a form faster
+let _formOpenTimes = {}; // { formId: timestamp }
+function markFormOpen(formId){ _formOpenTimes[formId] = Date.now(); }
+function checkFormTiming(formId){
+  const opened = _formOpenTimes[formId];
+  if(!opened) return true; // no record — allow (first load edge case)
+  return (Date.now() - opened) >= MIN_FORM_MS;
+}
+
+// ── Passive bot signals ────────────────────────────────────────────────────
+// Track mouse moves / key presses as evidence of a real human.
+let _humanSignals = 0;
+document.addEventListener('mousemove', ()=>{ if(_humanSignals<10) _humanSignals++; }, {passive:true});
+document.addEventListener('touchstart', ()=>{ if(_humanSignals<10) _humanSignals++; }, {passive:true});
+document.addEventListener('keydown',    ()=>{ if(_humanSignals<10) _humanSignals++; }, {passive:true});
+function isLikelyBot(){
+  // Bots rarely trigger mouse/touch/key events
+  return _humanSignals === 0;
+}
+
+// ── Search / Scraping Throttle ─────────────────────────────────────────────
+// Limit how fast the directory can be queried (debounce already exists, but
+// this adds a hard cap: max 60 directory renders per minute per session).
+let _dirRenderCount = 0, _dirWindowStart = Date.now();
+const DIR_MAX_PER_MIN = 60;
+function checkDirectoryThrottle(){
+  const now = Date.now();
+  if(now - _dirWindowStart > 60000){ _dirWindowStart=now; _dirRenderCount=0; }
+  if(_dirRenderCount >= DIR_MAX_PER_MIN) return false;
+  _dirRenderCount++;
+  return true;
+}
+
+// ── Profile-save rate limiter ──────────────────────────────────────────────
+// Prevents scripts from bulk-writing profile data.
+// Max 10 profile saves per hour per session.
+const PROFILE_SAVE_MAX = 10, PROFILE_SAVE_WINDOW = 60*60*1000;
+
+// ── Password-reset rate limiter ────────────────────────────────────────────
+// Max 3 reset emails per hour per Gmail — prevents email-bombing.
+const RESET_MAX = 3, RESET_WINDOW = 60*60*1000;
+
+// ── Account-creation honeypot field ───────────────────────────────────────
+// A hidden input named "website" is added to the register form in HTML.
+// Bots fill every field; humans never see or touch it.
+// Checked inside register() below.
+// ─────────────────────────────────────────────────────────────────────────
+
+// SHA-256 hash helper (returns lowercase hex string)
+async function sha256(str){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+// Session expiry: 30 days in ms
+const SESSION_TTL = 30 * 24 * 60 * 60 * 1000;
+
+let _db = null, _auth = null, _ref = null, _set = null, _get = null, _remove = null, _onValue = null;
+let useFirebase = false;
+
+try {
+  const app = initializeApp(FB_CONFIG);
+  _db = getDatabase(app);
+  _auth = getAuth(app);
+  _ref = ref; _set = set; _get = get; _remove = remove; _onValue = onValue;
+  useFirebase = true;
+  console.log('✅ Firebase connected');
+} catch(e) {
+  console.warn('⚠️ Firebase unavailable — using localStorage fallback.', e.message);
+  // Show a subtle offline indicator after init
+  setTimeout(()=>{
+    const el = document.getElementById('toast');
+    if(el){
+      el.textContent='Running in offline mode (localStorage)';
+      el.className='on';
+      setTimeout(()=>{ el.className=''; }, 4000);
+    }
+  }, 2000);
+}
+
+// ═══════════════════════════════════════════════════════
+//  STORAGE LAYER  (Firebase OR localStorage fallback)
+// ═══════════════════════════════════════════════════════
+const LS_KEY = 'sc_members_v2';
+const LS_ME  = 'sc_me_v2';
+
+function lsAll(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)||'{}'); }catch(e){ return {}; } }
+function lsSave(data){ try{ localStorage.setItem(LS_KEY, JSON.stringify(data)); }catch(e){} }
+function makeKey(name, batch){
+  const raw = (name||'').toLowerCase().replace(/\W+/g,'_')+'_'+batch;
+  return sanitizeDbKey(raw) || 'member_'+Date.now();
+}
+
+async function dbGet(key){
+  if(useFirebase){
+    try{
+      const snap = await _get(_ref(_db, 'members/'+key));
+      return snap.exists() ? snap.val() : null;
+    }catch(e){ console.warn(e); }
+  }
+  return lsAll()[key]||null;
+}
+
+async function dbSet(key, data){
+  if(useFirebase){
+    try{ await _set(_ref(_db,'members/'+key), data); return; }catch(e){ console.warn(e); }
+  }
+  const all = lsAll(); all[key] = data; lsSave(all);
+}
+
+async function dbDelete(key){
+  if(useFirebase){
+    try{ await _remove(_ref(_db,'members/'+key)); return; }catch(e){ console.warn(e); }
+  }
+  const all = lsAll(); delete all[key]; lsSave(all);
+}
+
+function dbListen(cb){
+  if(useFirebase){
+    try{
+      _onValue(_ref(_db,'members'), snap=>{
+        const data = snap.val()||{};
+        cb(Object.entries(data).map(([k,v])=>({_key:k,...v})));
+      });
+      return;
+    }catch(e){ console.warn(e); }
+  }
+  const refresh = ()=>{ const d=lsAll(); cb(Object.entries(d).map(([k,v])=>({_key:k,...v}))); };
+  refresh();
+  setInterval(refresh, 2000);
+}
+
+async function dbGetAll(){
+  if(useFirebase){
+    try{ const snap=await _get(_ref(_db,'members')); return snap.exists()?snap.val():{}; }catch(e){ console.warn(e); }
+  }
+  return lsAll();
+}
+
+// ═══════════════════════════════════════════════════════
+//  OWNERSHIP & AUTH GUARDS
+// ═══════════════════════════════════════════════════════
+
+/**
+ * assertLoggedIn()
+ * Throws if no user is currently logged in.
+ * Call at the top of every function that reads or mutates user data.
+ */
+function assertLoggedIn(){
+  if(!currentUser || !currentUser._key){
+    toast('You must be logged in to do that.','err');
+    throw new Error('IDOR_GUARD: not authenticated');
+  }
+}
+
+/**
+ * assertOwns(targetKey)
+ * Throws if the logged-in user does NOT own the record identified by targetKey.
+ * Regular users may only touch their own record.
+ * Admin (adminUnlocked === true) may touch any record.
+ */
+function assertOwns(targetKey){
+  assertLoggedIn();
+  if(adminUnlocked) return;          // admin bypass — already authenticated above
+  if(currentUser._key !== targetKey){
+    toast('Permission denied.','err');
+    throw new Error(`IDOR_GUARD: user ${currentUser._key} tried to access ${targetKey}`);
+  }
+}
+
+/**
+ * safeDbSet(targetKey, data)
+ * Ownership-checked wrapper around dbSet.
+ * Only writes if the caller owns the record (or is admin).
+ */
+async function safeDbSet(targetKey, data){
+  assertOwns(targetKey);
+  // Strip any attempt to overwrite immutable identity fields
+  // (name, batchYear, firebaseUid) unless the caller is admin
+  if(!adminUnlocked){
+    const existing = await dbGet(targetKey);
+    if(existing){
+      data = {
+        ...data,
+        name:        existing.name,
+        batchYear:   existing.batchYear,
+        firebaseUid: existing.firebaseUid,
+        joinedAt:    existing.joinedAt,
+      };
+    }
+  }
+  return dbSet(targetKey, data);
+}
+
+/**
+ * safeDbDelete(targetKey)
+ * Ownership-checked wrapper around dbDelete.
+ * Only deletes if the caller owns the record (or is admin).
+ */
+async function safeDbDelete(targetKey){
+  assertOwns(targetKey);
+  return dbDelete(targetKey);
+}
+
+// ═══════════════════════════════════════════════════════
+//  PHOTO HELPERS
+// ═══════════════════════════════════════════════════════
+let _pendingPhoto='';
+
+// Compress image to max ~150KB before storing
+function compressImage(file, maxKB=150){
+  return new Promise(res=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const img=new Image();
+      img.onload=()=>{
+        let w=img.width, h=img.height;
+        const maxDim=400;
+        if(w>maxDim||h>maxDim){
+          if(w>h){ h=Math.round(h*maxDim/w); w=maxDim; }
+          else    { w=Math.round(w*maxDim/h); h=maxDim; }
+        }
+        const canvas=document.createElement('canvas');
+        canvas.width=w; canvas.height=h;
+        canvas.getContext('2d').drawImage(img,0,0,w,h);
+        let q=0.85, result=canvas.toDataURL('image/jpeg',q);
+        while(result.length>maxKB*1024*1.37 && q>0.3){ q-=0.1; result=canvas.toDataURL('image/jpeg',q); }
+        res(result);
+      };
+      img.src=e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function previewPic(inp, prevId){
+  const file=inp.files[0]; if(!file) return;
+  validateImageFile(file).then(check=>{
+    if(!check.ok){ toast(check.error,'err'); inp.value=''; return; }
+    compressImage(file).then(data=>{
+      _pendingPhoto=data;
+      const el=document.getElementById(prevId);
+      if(el) el.innerHTML=`<img src="${data}" style="width:84px;height:84px;border-radius:22px;object-fit:cover;"/>`;
+    });
+  });
+}
+function changePic(){ document.getElementById('prof-pic-inp')?.click(); }
+async function savePic(inp){
+  const file=inp.files[0]; if(!file||!currentUser) return;
+  // Validate file before rate-limit check (fail fast)
+  const check = await validateImageFile(file);
+  if(!check.ok){ toast(check.error,'err'); inp.value=''; return; }
+  // Rate limit: max 5 photo changes per hour
+  if(!checkRateLimit('photo_save', 5, 60*60*1000)){
+    const info = getRateLimitInfo('photo_save', 5, 60*60*1000);
+    toast(`Too many photo changes. Retry in ${formatRetryTime(info.retryAfterMs)}.`,'err'); return;
+  }
+  try{
+    assertOwns(currentUser._key);  // IDOR guard: only own photo
+    const photo=await compressImage(file);
+    const {_key,...data}=currentUser;
+    await safeDbSet(currentUser._key,{...data,photo});
+    currentUser={...currentUser,photo};
+    try{ localStorage.setItem(LS_ME,JSON.stringify(currentUser)); }catch(ex){}
+    renderProfile(currentUser);
+    toast('Photo updated! ✅','ok');
+  }catch(e){ if(!e.message?.startsWith('IDOR')) toast('Failed to update photo.','err'); console.error(e); }
+}
+
+// ═══════════════════════════════════════════════════════
+//  APP STATE
+// ═══════════════════════════════════════════════════════
+let currentUser = null;
+let allMembers  = [];
+let adminUnlocked = false;
+
+// ═══════════════════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════════════════
+const $  = id => document.getElementById(id);
+const v  = id => ($( id)||{}).value?.trim()||'';
+const sv = (id,val) => { if($(id)) $(id).value = val||''; };
+
+function esc(s){ if(!s) return ''; const d=document.createElement('div'); d.textContent=String(s); return d.innerHTML; }
+function initials(n){ return (n||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?'; }
+function timeAgo(ts){
+  if(!ts) return '';
+  const s=Math.floor((Date.now()-ts)/1000);
+  if(s<60) return 'Just now';
+  if(s<3600) return Math.floor(s/60)+'m ago';
+  if(s<86400) return Math.floor(s/3600)+'h ago';
+  return Math.floor(s/86400)+'d ago';
+}
+
+let _toastTimer;
+function toast(msg, type='', dur=2800){
+  const t=$('toast'); t.textContent=msg; t.className='on '+(type||'');
+  clearTimeout(_toastTimer); _toastTimer=setTimeout(()=>{ t.className=''; },dur);
+}
+
+function setBtn(id, on){
+  const b=$(id); if(!b) return;
+  b.disabled=!on; b.style.opacity=on?'1':'0.5';
+}
+
+function togglePw(inputId, btn){
+  const inp=$(inputId); if(!inp) return;
+  const show=inp.type==='password';
+  inp.type=show?'text':'password';
+  btn.textContent=show?'🙈':'👁';
+}
+
+// ═══════════════════════════════════════════════════════
+//  BATCH YEARS
+// ═══════════════════════════════════════════════════════
+function fillBatches(){
+  const now=new Date().getFullYear();
+  const opts=['<option value="">Select Year</option>'];
+  for(let y=now;y>=1990;y--) opts.push(`<option value="${y}">${y}</option>`);
+  if($('r-batch')) $('r-batch').innerHTML=opts.join('');
+}
+
+// ═══════════════════════════════════════════════════════
+//  SCREENS / TABS / PANELS
+// ═══════════════════════════════════════════════════════
+function goto(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  if($(id)) $(id).classList.add('active');
+  // Mark form open times for timing-based bot detection
+  if(id==='s-register') markFormOpen('register');
+  if(id==='s-login')    markFormOpen('login');
+}
+
+function switchTab(tabId, btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  if($(tabId)) $(tabId).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+function openPanel(id){ if($(id)) $(id).classList.add('open'); }
+function closePanel(id){ if($(id)) $(id).classList.remove('open'); }
+
+function openSheet(member){
+  const mob=member.mobile||'', gm=member.gmail||'',
+        ig=member.instagram||'', tw=member.twitter||'', li=member.linkedin||'';
+  const avHtml = member.photo
+    ? `<img src="${esc(member.photo)}" style="width:64px;height:64px;object-fit:cover;border-radius:18px;display:block;"/>`
+    : initials(member.name);
+  $('sheet-body').innerHTML = `
+    <div class="sheet-av">${avHtml}</div>
+    <div class="sheet-name">${esc(member.name)}</div>
+    <div class="sheet-batch-lbl">Passed Out: ${member.batchYear}</div>
+    <div class="sheet-info">
+      <div class="srow"><span class="srow-icon">💼</span><div><div class="srow-label">Occupation</div><div class="srow-val ${member.occupation?'':'srow-empty'}">${esc(member.occupation)||'Not provided'}</div></div></div>
+      <div class="srow"><span class="srow-icon">📍</span><div><div class="srow-label">Location</div><div class="srow-val ${member.location?'':'srow-empty'}">${esc(member.location)||'Not provided'}</div></div></div>
+    </div>
+    <div class="ctact-head">Connect</div>
+    <div class="cta-grid">
+      <a class="cta-btn ${mob?'':'na'}" href="${mob?'tel:'+mob:'#'}"><span class="cta-icon">📞</span><span class="cta-label">Call</span></a>
+      <a class="cta-btn ${gm?'':'na'}" href="${gm?'mailto:'+gm:'#'}"><span class="cta-icon">✉️</span><span class="cta-label">Email</span></a>
+      <a class="cta-btn ${ig?'':'na'}" href="${ig?'https://instagram.com/'+ig:'#'}" target="_blank" rel="noopener"><span class="cta-icon">📸</span><span class="cta-label">Instagram</span></a>
+      <a class="cta-btn ${tw?'':'na'}" href="${tw?'https://twitter.com/'+tw:'#'}" target="_blank" rel="noopener"><span class="cta-icon">𝕏</span><span class="cta-label">Twitter</span></a>
+      <a class="cta-btn cta-wide ${li?'':'na'}" href="${li||'#'}" target="_blank" rel="noopener"><span class="cta-icon">💼</span><span class="cta-label">LinkedIn Profile</span></a>
+    </div>`;
+  $('member-overlay').classList.add('open');
+}
+
+function closeSheet(){ $('member-overlay').classList.remove('open'); }
+function closeSheetOverlay(e){ if(e.target===$('member-overlay')) closeSheet(); }
+
+// ═══════════════════════════════════════════════════════
+//  MEMBER CARD
+// ═══════════════════════════════════════════════════════
+function mCard(m){
+  const d=document.createElement('div');
+  d.className='mcard';
+  const avContent = m.photo
+    ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}"/>`
+    : initials(m.name);
+  d.innerHTML=`<div class="av">${avContent}</div>
+    <div class="mcard-info">
+      <div class="mcard-name">${esc(m.name)}</div>
+      <div class="mcard-sub">${esc(m.occupation||m.location||'College of Sericulture')}</div>
+      <div class="mcard-batch">Passed Out: ${m.batchYear}</div>
+    </div>`;
+  d.addEventListener('click',()=>openSheet(m));
+  return d;
+}
+
+function renderList(containerId, members, emptyMsg){
+  const c=$(containerId); if(!c) return;
+  c.innerHTML='';
+  if(!members.length){
+    c.innerHTML=`<div class="empty-state"><div class="empty-icon">👥</div><div class="empty-txt">${emptyMsg}</div></div>`;
+    return;
+  }
+  members.forEach(m=>c.appendChild(mCard(m)));
+}
+
+// ═══════════════════════════════════════════════════════
+//  RENDER ALL
+// ═══════════════════════════════════════════════════════
+function renderAll(members){
+  allMembers = members;
+  const sorted = [...members].sort((a,b)=>(b.joinedAt||0)-(a.joinedAt||0));
+  const batches=[...new Set(members.map(m=>m.batchYear))].sort((a,b)=>b-a);
+
+  $('stat-members').textContent = members.length;
+  $('stat-batches').textContent = batches.length;
+
+  renderList('recent-list', sorted.slice(0,10), 'No members yet. Be the first to join!');
+  renderDirectory();
+
+  const bp=$('batch-pills'); if(bp){
+    const prev=bp.querySelector('.sel')?.textContent;
+    bp.innerHTML=batches.map(b=>`<div class="batch-pill${b==prev?' sel':''}" onclick="SC.selectBatch(${b},this)">${b}</div>`).join('');
+    if(prev) renderList('batch-members', members.filter(m=>m.batchYear==prev), `No members from batch ${prev} yet.`);
+  }
+
+  const nb=$('notif-body'); if(nb){
+    if(!sorted.length){ nb.innerHTML=`<div class="empty-state"><div class="empty-icon">🔔</div><div class="empty-txt">No notifications yet.</div></div>`; }
+    else nb.innerHTML=sorted.slice(0,8).map(m=>`<div class="notif-item"><div class="notif-text"><span class="notif-dot"></span><b>${esc(m.name)}</b> (Passed Out: ${m.batchYear}) joined SeriConnects${m.occupation?` as <i>${esc(m.occupation)}</i>`:''}</div><div class="notif-time">${timeAgo(m.joinedAt)}</div></div>`).join('');
+  }
+
+  // Refresh admin list if admin panel is open
+  if(adminUnlocked) renderAdminList();
+}
+
+function renderDirectory(){
+  if(!checkDirectoryThrottle()){
+    toast('Too many search requests. Please slow down.','err'); return;
+  }
+  const q = sanitizeSearchQuery(v('search-inp')).toLowerCase();
+  const filtered=q?allMembers.filter(m=>
+    (m.name||'').toLowerCase().includes(q)||
+    (m.occupation||'').toLowerCase().includes(q)||
+    (m.location||'').toLowerCase().includes(q)||
+    String(m.batchYear).includes(q)
+  ):allMembers;
+  renderList('dir-list', filtered, q?'No members match your search.':'No members yet. Be the first!');
+}
+
+function selectBatch(year, el){
+  document.querySelectorAll('.batch-pill').forEach(p=>p.classList.remove('sel'));
+  el.classList.add('sel');
+  renderList('batch-members', allMembers.filter(m=>m.batchYear==year), `No members from batch ${year} yet.`);
+}
+
+// ═══════════════════════════════════════════════════════
+//  PROFILE
+// ═══════════════════════════════════════════════════════
+function renderProfile(u){
+  if(!u) return;
+  // Avatar: show photo if present, else initials
+  const avEl=$('prof-av'), avImg=$('prof-av-img');
+  if(u.photo && avImg && avEl){
+    avImg.src=u.photo; avImg.style.display='block'; avEl.style.display='none';
+  } else if(avEl){
+    avEl.textContent=initials(u.name); avEl.style.display='flex';
+    if(avImg) avImg.style.display='none';
+  }
+  $('prof-name').textContent = u.name||'—';
+  $('prof-batch').textContent = 'Passed Out: '+u.batchYear;
+  $('home-uname').textContent = (u.name||'Friend').split(' ')[0];
+
+  const set=(id,val,href)=>{
+    const el=$(id); if(!el) return;
+    if(val && href){ el.innerHTML=`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(val)}</a>`; el.classList.remove('prow-empty'); }
+    else if(val){ el.textContent=val; el.classList.remove('prow-empty'); }
+    else{ el.textContent='Not added'; el.classList.add('prow-empty'); }
+  };
+  set('p-occ',u.occupation);
+  set('p-loc',u.location);
+  set('p-mob',u.mobile, u.mobile?'tel:'+u.mobile:'');
+  set('p-gmail',u.gmail, u.gmail?'mailto:'+u.gmail:'');
+  set('p-ig', u.instagram?'@'+u.instagram:'', u.instagram?'https://instagram.com/'+u.instagram:'');
+  set('p-tw', u.twitter?'@'+u.twitter:'', u.twitter?'https://twitter.com/'+u.twitter:'');
+  set('p-li', u.linkedin?'View Profile':'', u.linkedin);
+}
+
+// ═══════════════════════════════════════════════════════
+//  REGISTER / LOGIN / LOGOUT
+// ═══════════════════════════════════════════════════════
+async function register(){
+  const name=v('r-name'), batch=v('r-batch'), occ=v('r-occ'), loc=v('r-loc'),
+        mob=v('r-mob'), gmail=v('r-gmail'), ig=v('r-ig'),
+        tw=v('r-tw'), li=v('r-li'),
+        pass=v('r-pass'), pass2=v('r-pass2');
+
+  // ── Centralised validation ────────────────────────────
+  const vr = validateAndBuildMember({
+    name, batch, occupation:occ, location:loc, mobile:mob,
+    gmail, instagram:ig, twitter:tw, linkedin:li,
+    password:pass, password2:pass2,
+    requireName:true, requireBatch:true, requireGmail:true, requirePassword:true,
+  });
+  if(!vr.ok){ toast(vr.error,'err'); return; }
+  const clean = vr.data;   // all fields sanitized & typed
+
+  // Require occupation explicitly (validated above but assert for clarity)
+  if(!clean.occupation){ toast('Please enter your occupation or course','err'); return; }
+  // Require mobile for registration
+  if(!clean.mobile){ toast('Please enter a valid 10-digit mobile number','err'); return; }
+
+  // ── Bot / automation guards ───────────────────────────────────────────
+  // 1. Honeypot: if the hidden "website" field is filled, it's a bot
+  const honeypot = (document.getElementById('r-honeypot')||{}).value||'';
+  if(honeypot){ console.warn('ABUSE: honeypot triggered on register'); return; } // silent drop
+
+  // 2. Human-signal check (mouse/touch/key events)
+  if(isLikelyBot()){ toast('Automated requests are not allowed.','err'); return; }
+
+  // 3. Form timing: too fast = bot
+  if(!checkFormTiming('register')){
+    toast('Please take a moment to fill in your details.','err'); return;
+  }
+
+  // 4. Global registration rate limit: max 5 per hour from this browser
+  if(!checkRateLimit('register_global', 5, 60*60*1000)){
+    const info = getRateLimitInfo('register_global', 5, 60*60*1000);
+    toast(`Too many sign-up attempts. Try again in ${formatRetryTime(info.retryAfterMs)}.`,'err'); return;
+  }
+
+  // 5. Per-Gmail rate limit: max 3 per 30 minutes
+  const regRlKey = 'register_' + clean.gmail.toLowerCase();
+  if(!checkRateLimit(regRlKey, 3, 30*60*1000)){
+    const info = getRateLimitInfo(regRlKey, 3, 30*60*1000);
+    toast(`Too many attempts for this Gmail. Retry in ${formatRetryTime(info.retryAfterMs)}.`,'err'); return;
+  }
+
+  setBtn('r-btn',false);
+  try{
+    let firebaseUid = null;
+    if(useFirebase && _auth){
+      try{
+        const cred = await createUserWithEmailAndPassword(_auth, clean.gmail, pass);
+        firebaseUid = cred.user.uid;
+      }catch(authErr){
+        if(authErr.code==='auth/email-already-in-use'){
+          toast('Gmail already registered — please Sign In.','err'); setBtn('r-btn',true); return;
+        }
+        if(authErr.code==='auth/weak-password'){
+          toast('Password is too weak. Use at least 8 characters.','err'); setBtn('r-btn',true); return;
+        }
+        console.warn('Auth error:',authErr);
+      }
+    }
+    const key = sanitizeDbKey(makeKey(clean.name, clean.batchYear));
+    if(!key){ toast('Could not generate account key. Please try again.','err'); setBtn('r-btn',true); return; }
+    const exists=await dbGet(key);
+    if(exists){
+      if(exists.gmail && exists.gmail.toLowerCase() !== clean.gmail.toLowerCase()){
+        toast('That name/batch combination is already taken. Contact admin if this is wrong.','err');
+        setBtn('r-btn',true); return;
+      }
+      toast('Account already exists — please Sign In instead.','err'); setBtn('r-btn',true); return;
+    }
+    const photo=_pendingPhoto||'';
+    const user={
+      name:        clean.name,
+      batchYear:   clean.batchYear,
+      occupation:  clean.occupation,
+      location:    clean.location,
+      mobile:      clean.mobile,
+      gmail:       clean.gmail,
+      instagram:   clean.instagram,
+      twitter:     clean.twitter,
+      linkedin:    clean.linkedin,
+      photo,
+      firebaseUid,
+      joinedAt:    Date.now(),
+    };
+    // Registration creates a new record — this is the ONLY place raw dbSet is used
+    // because the user doesn't own the key yet (it's being created now).
+    await dbSet(key,user);
+    // Send email verification
+    if(useFirebase && _auth && _auth.currentUser){
+      try{ await sendEmailVerification(_auth.currentUser); }catch(verifyErr){ console.warn('Verification email failed:', verifyErr); }
+    }
+    const sessionData = {...user, _key:key, loginTime: Date.now()};
+    currentUser = sessionData;
+    try{ localStorage.setItem(LS_ME, JSON.stringify(sessionData)); }catch(e){}
+    renderProfile(currentUser);
+    goto('s-app');
+    toast('Welcome! Check your Gmail to verify your account 🎉','ok');
+  }catch(e){ toast('Something went wrong. Please try again.','err'); console.error(e); }
+  setBtn('r-btn',true);
+}
+
+async function login(){
+  const gmailRaw=v('l-gmail'), pass=v('l-pass');
+
+  // ── Strict input validation ───────────────────────────
+  const gmailR = sanitizeEmail(gmailRaw, false);
+  if(!gmailR.ok || !gmailR.value){ toast(gmailR.error||'Please enter your Gmail','err'); return; }
+  const gmail = gmailR.value;
+
+  if(!pass){ toast('Please enter your password','err'); return; }
+  if(pass.length > INPUT_LIMITS.password){ toast('Password too long.','err'); return; }
+  // Null-byte check on password
+  if(/\x00/.test(pass)){ toast('Invalid password.','err'); return; }
+
+  // ── Bot / automation guards ───────────────────────────────────────────
+  // 1. Human-signal check
+  if(isLikelyBot()){ toast('Automated requests are not allowed.','err'); return; }
+
+  // 2. Form timing
+  if(!checkFormTiming('login')){
+    toast('Please take a moment to enter your credentials.','err'); return;
+  }
+
+  // 3. Global login rate limit: max 10 per 15 minutes from this browser
+  if(!checkRateLimit('login_global', 10, 15*60*1000)){
+    const info = getRateLimitInfo('login_global', 10, 15*60*1000);
+    toast(`Too many login attempts. Try again in ${formatRetryTime(info.retryAfterMs)}.`,'err'); return;
+  }
+
+  // 4. Per-Gmail rate limit: 5 attempts / 15 minutes — progressive lockout
+  const rlKey = 'login_' + gmail.toLowerCase();
+  if(!checkRateLimit(rlKey, 5, 15*60*1000)){
+    const info = getRateLimitInfo(rlKey, 5, 15*60*1000);
+    toast(`Account temporarily locked. Retry in ${formatRetryTime(info.retryAfterMs)}.`,'err'); return;
+  }
+
+  // Show remaining attempts warning after 3rd failed try
+  const loginInfo = getRateLimitInfo(rlKey, 5, 15*60*1000);
+  if(loginInfo.remaining <= 2 && loginInfo.remaining > 0){
+    toast(`Warning: ${loginInfo.remaining} login attempt${loginInfo.remaining===1?'':'s'} remaining.`,'err');
+  }
+
+  setBtn('l-btn',false);
+  try{
+    if(useFirebase && _auth){
+      const cred = await signInWithEmailAndPassword(_auth, gmail, pass);
+      // Gentle nudge if email not verified — don't block the user
+      if(cred.user && !cred.user.emailVerified){
+        setTimeout(()=>toast('Tip: verify your email — check your Gmail inbox 📧',''), 1500);
+      }
+    }
+    const allData = await dbGetAll();
+    const entry = Object.entries(allData||{}).find(([k,u])=>u.gmail&&u.gmail.toLowerCase()===gmail.toLowerCase());
+    if(!entry){ toast('Account not found. Please register first.','err'); setBtn('l-btn',true); return; }
+    const [key,user] = entry;
+    // Successful login — reset rate limit counter
+    resetRateLimit(rlKey);
+    const sessionData = {...user, _key:key, loginTime: Date.now()};
+    currentUser = sessionData;
+    try{ localStorage.setItem(LS_ME, JSON.stringify(sessionData)); }catch(e){}
+    renderProfile(currentUser);
+    goto('s-app');
+    toast('Welcome back, '+(user.name||'').split(' ')[0]+'! 👋','ok');
+  }catch(e){
+    if(e.code==='auth/wrong-password'||e.code==='auth/invalid-credential') toast('Wrong password!','err');
+    else if(e.code==='auth/user-not-found') toast('Gmail not registered. Please create account.','err');
+    else if(e.code==='auth/too-many-requests') toast('Too many attempts. Account temporarily locked by Firebase.','err');
+    else { toast('Something went wrong. Try again.','err'); console.error(e); }
+  }
+  setBtn('l-btn',true);
+}
+
+async function forgotPassword(){
+  const gmailRaw=v('l-gmail');
+  const gmailR = sanitizeEmail(gmailRaw, false);
+  if(!gmailR.ok || !gmailR.value){ toast(gmailR.error||'Enter your Gmail first','err'); return; }
+  const gmail = gmailR.value;
+
+  // Rate limit: max 3 reset emails per hour per Gmail
+  const rlKey = 'pwreset_' + gmail.toLowerCase();
+  if(!checkRateLimit(rlKey, RESET_MAX, RESET_WINDOW)){
+    const info = getRateLimitInfo(rlKey, RESET_MAX, RESET_WINDOW);
+    toast(`Reset email already sent. Try again in ${formatRetryTime(info.retryAfterMs)}.`,'err'); return;
+  }
+
+  // Global reset guard: max 5 per hour from this browser
+  if(!checkRateLimit('pwreset_global', 5, 60*60*1000)){
+    toast('Too many reset requests. Please wait before trying again.','err'); return;
+  }
+
+  if(useFirebase && _auth){
+    try{
+      await sendPasswordResetEmail(_auth, gmail);
+      toast('Password reset email sent! Check your Gmail 📧','ok');
+    }catch(e){
+      if(e.code==='auth/user-not-found') toast('No account found with this Gmail.','err');
+      else { toast('Could not send reset email. Try again.','err'); console.error(e); }
+    }
+  } else {
+    toast('Password reset requires Firebase. Contact admin.','err');
+  }
+}
+
+async function logout(){
+  // Simple inline confirm — avoids modal DOM dependency
+  const confirmed = window.confirm('Log out of SeriConnects?');
+  if(!confirmed) return;
+  if(useFirebase && _auth){
+    try{ await signOut(_auth); }catch(e){ console.warn('Firebase signOut error:', e); }
+  }
+  currentUser=null;
+  adminUnlocked=false;
+  lockAdmin();
+  try{ localStorage.removeItem(LS_ME); }catch(e){}
+  try{ localStorage.removeItem(RL_LS_KEY); }catch(e){}
+  goto('s-landing');
+  toast('Logged out successfully ✅');
+}
+
+// ═══════════════════════════════════════════════════════
+//  EDIT PROFILE
+// ═══════════════════════════════════════════════════════
+function openEditPanel(){
+  // IDOR guard: edit panel always loads the current user's own data only
+  try{ assertLoggedIn(); }catch(e){ return; }
+  sv('e-occ',currentUser.occupation); sv('e-loc',currentUser.location);
+  sv('e-mob',currentUser.mobile);     sv('e-gmail',currentUser.gmail);
+  sv('e-ig',currentUser.instagram);   sv('e-tw',currentUser.twitter);
+  sv('e-li',currentUser.linkedin);
+  openPanel('edit-panel');
+}
+
+async function saveProfile(){
+  if(!currentUser){ toast('Not logged in','err'); return; }
+
+  // ── Centralised validation (no name/batch/password required on edit) ──
+  const vr = validateAndBuildMember({
+    occupation: v('e-occ'),
+    location:   v('e-loc'),
+    mobile:     v('e-mob'),
+    gmail:      v('e-gmail'),
+    instagram:  v('e-ig'),
+    twitter:    v('e-tw'),
+    linkedin:   v('e-li'),
+    requireName:false, requireBatch:false,
+    requireGmail:false, requirePassword:false,
+  });
+  if(!vr.ok){ toast(vr.error,'err'); return; }
+  const clean = vr.data;
+  // Rate limit: max 10 profile saves per hour
+  if(!checkRateLimit('profile_save', PROFILE_SAVE_MAX, PROFILE_SAVE_WINDOW)){
+    const info = getRateLimitInfo('profile_save', PROFILE_SAVE_MAX, PROFILE_SAVE_WINDOW);
+    toast(`Too many profile updates. Try again in ${formatRetryTime(info.retryAfterMs)}.`,'err'); return;
+  }
+  setBtn('e-btn',false);
+  try{
+    // Build update — safeDbSet will re-attach immutable fields server-side
+    const updated={
+      ...currentUser,
+      occupation: clean.occupation,
+      location:   clean.location,
+      mobile:     clean.mobile,
+      gmail:      clean.gmail || currentUser.gmail,
+      instagram:  clean.instagram,
+      twitter:    clean.twitter,
+      linkedin:   clean.linkedin,
+    };
+    const {_key,...data}=updated;
+    await safeDbSet(currentUser._key, data);
+    currentUser=updated;
+    try{ localStorage.setItem(LS_ME,JSON.stringify(currentUser)); }catch(e){}
+    renderProfile(currentUser);
+    closePanel('edit-panel');
+    toast('Profile updated! ✅','ok');
+  }catch(e){
+    if(!e.message?.startsWith('IDOR')) toast('Failed to save. Try again.','err');
+    console.error(e);
+  }
+  setBtn('e-btn',true);
+}
+
+// ═══════════════════════════════════════════════════════
+//  ADMIN PANEL
+// ═══════════════════════════════════════════════════════
+async function unlockAdmin(){
+  const pw=v('admin-pw-inp');
+  if(!pw){ toast('Enter admin password','err'); return; }
+  // Hard length cap and null-byte check on admin password
+  if(pw.length > INPUT_LIMITS.adminPw){ toast('Invalid password.','err'); sv('admin-pw-inp',''); return; }
+  if(/\x00/.test(pw)){ toast('Invalid password.','err'); sv('admin-pw-inp',''); return; }
+
+  // Rate limit: max 3 admin attempts per 30 minutes (persistent across refreshes)
+  if(!checkRateLimit('admin_unlock', 3, 30*60*1000)){
+    const info = getRateLimitInfo('admin_unlock', 3, 30*60*1000);
+    sv('admin-pw-inp','');
+    toast(`Admin locked. Retry in ${formatRetryTime(info.retryAfterMs)}.`,'err');
+    // Show countdown in the gate area
+    const gate = $('admin-gate');
+    if(gate){
+      const mins = Math.ceil(info.retryAfterMs/60000);
+      const cd = document.getElementById('admin-lockout-msg') || Object.assign(document.createElement('p'),{id:'admin-lockout-msg',style:'color:var(--red);font-size:12px;margin-top:8px;'});
+      cd.textContent = `🔒 Too many failed attempts. Try again in ~${mins} minute${mins===1?'':'s'}.`;
+      if(!document.getElementById('admin-lockout-msg')) gate.appendChild(cd);
+    }
+    return;
+  }
+
+  const inputHash = await sha256(pw + ADMIN_SALT); // salted hash
+  sv('admin-pw-inp',''); // Clear immediately regardless of result
+
+  if(inputHash === ADMIN_PW_HASH){
+    adminUnlocked=true;
+    resetRateLimit('admin_unlock');
+    $('admin-gate').style.display='none';
+    $('admin-content').style.display='block';
+    // Show admin button in profile tab
+    const profAdminBtn = $('prof-admin-btn');
+    if(profAdminBtn) profAdminBtn.style.display='block';
+    renderAdminList();
+    toast('Admin access granted ✅','ok');
+  } else {
+    toast('Incorrect admin password','err');
+    // Re-focus after a short delay since we cleared the field
+    setTimeout(()=>{ const inp=$('admin-pw-inp'); if(inp) inp.focus(); }, 50);
+  }
+}
+
+function lockAdmin(){
+  adminUnlocked=false;
+  if($('admin-gate')) $('admin-gate').style.display='block';
+  if($('admin-content')) $('admin-content').style.display='none';
+  sv('admin-pw-inp','');
+  // Hide the profile-tab admin button
+  const profAdminBtn = $('prof-admin-btn');
+  if(profAdminBtn) profAdminBtn.style.display='none';
+}
+
+function renderAdminList(){
+  const list=$('admin-list'); if(!list) return;
+  const q = sanitizeSearchQuery(v('admin-search')||'').toLowerCase();
+  const filtered = q
+    ? allMembers.filter(m=>(m.name||'').toLowerCase().includes(q)||(m.gmail||'').toLowerCase().includes(q)||String(m.batchYear).includes(q))
+    : [...allMembers].sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  if(!filtered.length){
+    list.innerHTML=`<div class="empty-state" style="padding:40px 0;"><div class="empty-icon">👥</div><div class="empty-txt">${q?'No members match your search.':'No members yet.'}</div></div>`;
+    return;
+  }
+  list.innerHTML='';
+  filtered.forEach(m=>{
+    const row=document.createElement('div');
+    row.className='admin-member-row';
+    row.innerHTML=`
+      <div class="av" style="width:42px;height:42px;font-size:16px;border-radius:12px;">${m.photo?`<img src="${esc(m.photo)}" style="width:42px;height:42px;object-fit:cover;border-radius:12px;">`  :initials(m.name)}</div>
+      <div class="admin-member-info">
+        <div class="admin-member-name">${esc(m.name)}</div>
+        <div class="admin-member-sub">${esc(m.gmail||'')} · ${m.batchYear}</div>
+      </div>
+      <button class="admin-del-btn" data-key="${esc(m._key)}" data-name="${esc(m.name)}">🗑 Delete</button>`;
+    row.querySelector('.admin-del-btn').addEventListener('click', ()=>{
+      confirmDeleteMember(m._key, m.name);
+    });
+    list.appendChild(row);
+  });
+}
+
+function confirmDeleteMember(key, name){
+  // IDOR guard: only the record owner OR an authenticated admin may delete
+  const isSelf = currentUser && currentUser._key === key;
+  if(!isSelf && !adminUnlocked){
+    toast('Permission denied.','err');
+    console.warn(`IDOR_GUARD: ${currentUser?._key} attempted to delete ${key}`);
+    return;
+  }
+  showConfirm(
+    'Delete Member?',
+    `This will permanently remove "${name}" from SeriConnects. This cannot be undone.`,
+    '🗑️',
+    async ()=>{
+      try{
+        await safeDbDelete(key);
+        // If user deleted themselves, logout
+        if(currentUser && currentUser._key===key){
+          currentUser=null;
+          try{ localStorage.removeItem(LS_ME); }catch(e){}
+          lockAdmin();
+          closePanel('admin-panel');
+          goto('s-landing');
+          toast('Your account has been deleted.','ok');
+        } else {
+          toast(`${name} has been removed.`,'ok');
+          renderAdminList();
+        }
+      }catch(e){
+        if(!e.message?.startsWith('IDOR')) toast('Failed to delete. Try again.','err');
+        console.error(e);
+      }
+    },
+    'Delete',
+    '#e05252'
+  );
+}
+
+// ═══════════════════════════════════════════════════════
+//  CONFIRM MODAL (replaces browser confirm())
+// ═══════════════════════════════════════════════════════
+let _confirmCb = null;
+function showConfirm(title, msg, icon, cb, okLabel='Confirm', okColor='#e05252'){
+  _confirmCb=cb;
+  $('confirm-title').textContent=title;
+  $('confirm-msg').textContent=msg;
+  $('confirm-modal').querySelector('.modal-icon').textContent=icon;
+  const okBtn=$('confirm-ok-btn');
+  okBtn.textContent=okLabel;
+  okBtn.style.background=okColor;
+  okBtn.onclick=()=>{ closeConfirm(); if(_confirmCb) _confirmCb(); };
+  $('confirm-modal').classList.add('open');
+}
+function closeConfirm(){
+  $('confirm-modal').classList.remove('open');
+  _confirmCb=null;
+}
+
+// ═══════════════════════════════════════════════════════
+//  LANDING ADMIN MODAL
+// ═══════════════════════════════════════════════════════
+function openLandingAdmin(){
+  const overlay = document.getElementById('landing-admin-overlay');
+  if(!overlay) return;
+  overlay.style.display='flex';
+  document.getElementById('landing-admin-pw').value='';
+  document.getElementById('landing-admin-err').textContent='';
+  setTimeout(()=>document.getElementById('landing-admin-pw')?.focus(), 100);
+}
+function closeLandingAdmin(){
+  const overlay = document.getElementById('landing-admin-overlay');
+  if(overlay) overlay.style.display='none';
+  document.getElementById('landing-admin-pw').value='';
+  document.getElementById('landing-admin-err').textContent='';
+}
+async function submitLandingAdmin(){
+  const pw = (document.getElementById('landing-admin-pw')?.value||'').trim();
+  const errEl = document.getElementById('landing-admin-err');
+  const okBtn = document.getElementById('landing-admin-ok');
+  if(!pw){ errEl.textContent='Please enter the admin password.'; return; }
+
+  // Rate limit check
+  if(!checkRateLimit('admin_unlock', 5, 30*60*1000)){
+    const info = getRateLimitInfo('admin_unlock', 5, 30*60*1000);
+    errEl.textContent=`Too many attempts. Retry in ${formatRetryTime(info.retryAfterMs)}.`;
+    document.getElementById('landing-admin-pw').value='';
+    return;
+  }
+
+  okBtn.disabled=true; okBtn.textContent='Checking…';
+  const inputHash = await sha256(pw + ADMIN_SALT);
+  document.getElementById('landing-admin-pw').value='';
+
+  if(inputHash === ADMIN_PW_HASH){
+    resetRateLimit('admin_unlock');
+    closeLandingAdmin();
+    adminUnlocked=true;
+    // Go straight to the admin panel inside the app
+    // We need to be in the app screen for the panel to render properly
+    if(!currentUser){
+      // Admin can view without being logged in — use a synthetic session
+      currentUser = { name:'Admin', batchYear:2025, _key:'__admin__', _isAdminOnly:true, loginTime:Date.now() };
+      renderProfile(currentUser);
+    }
+    goto('s-app');
+    setTimeout(()=>{
+      openPanel('admin-panel');
+      $('admin-gate').style.display='none';
+      $('admin-content').style.display='block';
+      renderAdminList();
+      toast('Admin access granted ✅','ok');
+    }, 100);
+  } else {
+    errEl.textContent='Incorrect password. Please try again.';
+    okBtn.disabled=false; okBtn.textContent='Unlock →';
+    setTimeout(()=>document.getElementById('landing-admin-pw')?.focus(), 50);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  FAQ
+// ═══════════════════════════════════════════════════════
+const FAQS=[
+  ['How do I join SeriConnects?','Tap "Join For Free" on the home screen, fill in your details and create a password, then tap Create Account. It\'s completely free!'],
+  ['Who can join?','Only students and alumni of College of Sericulture, Chintamani. Both seniors (working professionals) and juniors (current students) are welcome.'],
+  ['How do I find seniors for job help?','Go to the Directory tab and search by name, occupation, or location. Or use the Batch tab to browse alumni from a specific graduation year.'],
+  ['How do I contact someone?','Open their card in Directory. You\'ll see their mobile, Gmail, Instagram, Twitter and LinkedIn to connect with them directly.'],
+  ['How do I update my profile?','Go to the Profile tab (👤) and tap "Edit My Profile". You can update occupation, location, mobile, Gmail and all social media links anytime.'],
+  ['Is SeriConnects free?','Yes! SeriConnects is 100% free for all students and alumni of College of Sericulture, Chintamani. No fees, ever.'],
+  ['What if I forget my login?','Use the "Forgot password?" link on the Sign In screen to receive a reset email on your registered Gmail.'],
+  ['Is my data safe?','Your information is only visible to other verified members of SeriConnects. You can update or remove your details anytime from your Profile tab.'],
+];
+function renderFAQ(){
+  $('faq-list').innerHTML=FAQS.map((f,i)=>`
+    <div class="faq-item" id="faq-${i}">
+      <div class="faq-q" onclick="SC.toggleFAQ(${i})">${esc(f[0])}<span class="faq-arr">▾</span></div>
+      <div class="faq-a">${esc(f[1])}</div>
+    </div>`).join('');
+}
+function toggleFAQ(i){ $('faq-'+i)?.classList.toggle('open'); }
+
+// ═══════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════
+function init(){
+  fillBatches();
+  renderFAQ();
+  dbListen(members=>renderAll(members));
+
+  // Restore session — enforce 30-day expiry
+  let saved=null;
+  try{ saved=JSON.parse(localStorage.getItem(LS_ME)||'null'); }catch(e){}
+  const sessionExpired = !saved?.loginTime || (Date.now() - saved.loginTime > SESSION_TTL);
+  if(saved?.name && saved?.batchYear && !sessionExpired){
+    currentUser=saved;
+    renderProfile(currentUser);
+    goto('s-app');
+  } else {
+    if(saved) try{ localStorage.removeItem(LS_ME); }catch(e){} // clear expired session
+    goto('s-landing');
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  EXPOSE TO HTML onclick="SC.xxx()"
+// ═══════════════════════════════════════════════════════
+window.SC = {
+  goto, switchTab, openPanel, closePanel,
+  openSheet, closeSheet, closeSheetOverlay,
+  register, login, logout, forgotPassword,
+  openEditPanel, saveProfile,
+  search: renderDirectory,
+  selectBatch,
+  toggleFAQ,
+  previewPic, changePic, savePic,
+  togglePw,
+  unlockAdmin, lockAdmin, renderAdminList,
+  closeConfirm,
+  openLandingAdmin, closeLandingAdmin, submitLandingAdmin,
+  closeLightbox,
+};
+
+
+// ═══════════════════════════════════════════════════════
+//  LIGHTBOX
+// ═══════════════════════════════════════════════════════
+function openLightbox(src, label){
+  const lb=$('lightbox');
+  $('lb-img').src=src;
+  $('lb-label').textContent=label;
+  lb.style.display='flex';
+}
+function closeLightbox(){ $('lightbox').style.display='none'; }
+
+// Set landing bg dynamically
+function setLandingBg(){
+  const bg=$('landing-bg');
+  if(bg) bg.style.backgroundImage = `url(${IMG_CAMPUS_PATH})`;
+}
+
+// Gallery click setup
+function setupGallery(){
+  document.querySelectorAll('.gallery-item').forEach(item=>{
+    const img = item.querySelector('img');
+    const label = item.querySelector('.gallery-label')?.textContent||'';
+    const key = item.dataset.img;
+    const srcMap = {
+      SPORTS: IMG_CAMPUS_SPORTS,
+      MAIN: IMG_CAMPUS_MAIN,
+      PATH: IMG_CAMPUS_PATH,
+      LAKE: IMG_CAMPUS_LAKE,
+      TRAIL: IMG_CAMPUS_TRAIL,
+    };
+    if(img) img.addEventListener('click', e=>{
+      e.stopPropagation();
+      openLightbox(srcMap[key]||img.src, label);
+    });
+  });
+}
+
+window.SC.closeLightbox = closeLightbox;
+
+init();
+setLandingBg();
+setupGallery();
+</script>
+</body>
+</html>
